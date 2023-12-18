@@ -20,7 +20,7 @@
         </libraries>
         <references xmlns="http://www.netbeans.org/ns/ant-project-references/1">
             <reference>
-                <foreign-project>ConnectUtils</foreign-project>
+                <foreign-project>ConnectUtils-1</foreign-project>
                 <artifact-type>jar</artifact-type>
                 <script>build.xml</script>
                 <target>jar</target>
@@ -28,7 +28,7 @@
                 <id>jar</id>
             </reference>
             <reference>
-                <foreign-project>DiskUtils</foreign-project>
+                <foreign-project>DiskUtils-1</foreign-project>
                 <artifact-type>jar</artifact-type>
                 <script>build.xml</script>
                 <target>jar</target>
@@ -36,7 +36,7 @@
                 <id>jar</id>
             </reference>
             <reference>
-                <foreign-project>UpdateUtils</foreign-project>
+                <foreign-project>UpdateUtils-1</foreign-project>
                 <artifact-type>jar</artifact-type>
                 <script>build.xml</script>
                 <target>jar</target>
