@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="1">
+        <file>
+            <url>src/Opr/Delivery/WareHouseDeliveryForm.java</url>
+            <bookmark id="1">
+                <name/>
+                <line>343</line>
+                <key/>
+            </bookmark>
+        </file>
+    </editor-bookmarks>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group name="MeasureJ">
+            <file>file:/D:/user/Documents/NetBeansProjects/MeasureJ2/src/Opr/Spektr/Forms/SpektrOptionsFrame.java</file>
+            <file>file:/D:/user/Documents/NetBeansProjects/MeasureJ2/src/Opr/Spektr/Forms/FreqViewFrame.java</file>
+            <file>file:/D:/user/Documents/NetBeansProjects/MeasureJ2/src/Opr/Spektr/Forms/LoadSpektrKomplektForm.java</file>
+            <file>file:/D:/user/Documents/NetBeansProjects/MeasureJ2/src/measurej2/Conection/ConnectToServers.java</file>
+            <file>file:/D:/user/Documents/NetBeansProjects/MeasureJ2/src/Opr/Spektr/Forms/SelectMSKForm.java</file>
+            <file>file:/D:/user/Documents/NetBeansProjects/MeasureJ2/src/Nomenklatura/RQ/Data.java</file>
+            <file>file:/D:/user/Documents/NetBeansProjects/MeasureJ2/src/Opr/Spektr/Forms/addMskFrame.java</file>
+            <file>file:/D:/user/Documents/NetBeansProjects/MeasureJ2/src/Opr/Select/Form/SelectFrame.java</file>
+            <file>file:/D:/user/Documents/NetBeansProjects/MeasureJ2/src/Opr/Spektr/Forms/KomplektFrame.java</file>
+            <file>file:/D:/user/Documents/NetBeansProjects/MeasureJ2/src/Opr/Spektr/Komplekt.java</file>
+            <file>file:/D:/user/Documents/NetBeansProjects/MeasureJ2/src/Opr/Spektr/Data.java</file>
+        </group>
+        <group>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/src/Opr/Marker/Forms/ControlTableFrame.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/src/measurej2/Utils/FormUtility.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/src/Opr/Measure/Parameters/Forms/MeasureFrame.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/src/Opr/Select/Form/SelectFrame.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/src/measurej2/Conection/ConnectToServers.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/src/Opr/Marker/MarkerControlTableModel.java</file>
+        </group>
+    </open-files>
+</project-private>
