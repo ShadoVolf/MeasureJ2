@@ -240,7 +240,7 @@ private MSKRecord msk;
     private void edtMSKNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_edtMSKNameActionPerformed
         msk = new MSKRecord(edtMSKName.getText()); // Создаем обьект МСК
         MSK.PSI.Data dat= new MSK.PSI.Data ();
-        HashMap mes= dat.getMeasureIDByNumber(msk.getMarkerNumbers().get("Begin").toString()); //Ищем замеры ПСИ по начальному номеру из маркировки для данной МСК
+        HashMap mes= dat.getMeasureIDByNumber(msk.getMarkerNumbers().get("Begin").toString(),msk.getMarkerNumbers().get("End").toString()); //Ищем замеры ПСИ по начальному номеру из маркировки для данной МСК
         cmbMeasureID.removeAllItems();
         Data SpektrData = new Data(); 
         SpektrData.testMeasure(mes); // Проверяем наличие измерений ТЧХ

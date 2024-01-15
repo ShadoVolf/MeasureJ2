@@ -91,28 +91,29 @@ public class Data extends measurej2.Utils.getData{
         return result;
     }
 
-    /**
+     /**
      *
      * @param Number Номер резонатора
+     * @param End_Number
      * @return Возвращает ID замера ПСИ а также его МСК и Спецификацию
      */
-    public HashMap getMeasureIDByNumber(String Number){
+    public HashMap getMeasureIDByNumber(String Number, String End_Number){
         HashMap result = new HashMap();
         GetData t1= new GetData("psidata",MySqlHost);
         HashMap usl= new HashMap();
-        usl.put("Sort", "0");
-        usl.put("N", Number);
-        Vector Fields = new Vector();
-        Fields.addElement("N");
-        Fields.addElement("MSK");
-        Fields.addElement("Spc");
-        Fields.addElement("Status"); 
-        Fields.addElement("Measure_ID");
-        Vector psi_result=t1.getArray(usl, Fields);
-        Iterator it= psi_result.iterator();
-        while (it.hasNext()){
-            HashMap data= (HashMap)it.next(); 
-            result.put(data.get("Measure_ID").toString(), data);
+        String SerialN = Number.substring(0,2);
+        String BeginStr = Number.substring(2);
+        String EndStr = End_Number.substring(2);
+        ArrayList Fields = new ArrayList(Arrays.asList(this.temp1));
+        for (int i = Integer.parseInt(BeginStr); i <= Integer.parseInt(EndStr); i++){
+            usl.put("N", SerialN+String.valueOf(i));
+            ArrayList psi_result = t1.getList(usl, Fields);
+                for (Object row:psi_result){
+                   HashMap data= (HashMap)row; 
+                   if (!result.containsKey(data.get("Measure_ID").toString())){
+                        result.put(data.get("Measure_ID").toString(), data);
+                   }
+                }
         }
         return result;
     }
