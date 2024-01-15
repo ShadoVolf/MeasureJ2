@@ -53,12 +53,7 @@ public class MeasureJ2 {
        load.setLocationRelativeTo(null);
        load.setVisible(true);
        load.setStatus("Загрузка конфигурации", 0);
-     /* try {
-          Thread.sleep(300);
-      } catch (InterruptedException ex) {
-          Logger.getLogger(MeasureJ2.class.getName()).log(Level.SEVERE, null, ex);
-      }
-*/
+
       String MarkerConfinName=WriteConfig.GetFullPath("Marker", "");
       File f1= new File(MarkerConfinName);
       if (!f1.exists()){

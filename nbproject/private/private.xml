@@ -25,12 +25,10 @@
             <file>file:/D:/user/Documents/NetBeansProjects/MeasureJ2/src/Opr/Spektr/Data.java</file>
         </group>
         <group>
-            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/src/Opr/Marker/Forms/ControlTableFrame.java</file>
-            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/src/measurej2/Utils/FormUtility.java</file>
-            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/src/Opr/Measure/Parameters/Forms/MeasureFrame.java</file>
-            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/src/Opr/Select/Form/SelectFrame.java</file>
-            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/src/measurej2/Conection/ConnectToServers.java</file>
-            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/src/Opr/Marker/MarkerControlTableModel.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/measurej2/MeasureJ2.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/measurej2/Conection/ConnectToServers.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/measurej2/Options/Options.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/MSK/PSI/Data.java</file>
         </group>
     </open-files>
 </project-private>
