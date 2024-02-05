@@ -35,7 +35,7 @@ public class Data extends measurej2.Utils.getData{
         this.temp = new String[]{"Psi_protokol_ID","Psi_protokol_ID_F","Vp_protokol_ID","Phaze_Noise_Protokol_ID","Old_protokol _ID"};
         this.temp3 = new String[]{"ТЧХ","Настройка","VP","PH","Old"};
         this.temp2 = new String[]{"N","MSK","Measure_ID","Spc","Status","intervalgf"};
-        this.temp1 = new String[]{"N","MSK","MeasureID","Spc","Status"};
+        this.temp1 = new String[]{"N","MSK","Measure_ID","Spc","Status"};
         Types=getType();
     }
     public ArrayList getProtokolFields(){

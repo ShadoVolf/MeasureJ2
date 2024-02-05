@@ -29,6 +29,7 @@ public class Delete extends ConectionDB{
         else if(ConnectionType.equals("mySql")){    
                 Servers.MySql.GetData re = new Servers.MySql.GetData(table,MySQL_IP);  
                 result=re.delete(usl);
+                re.CloseDB();
       
             
         }

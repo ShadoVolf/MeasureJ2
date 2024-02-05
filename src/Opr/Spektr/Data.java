@@ -9,6 +9,7 @@ import MSK.PSI.PSI_Numbers;
 import Servers.MySql.GetData;
 import Servers.MySql.SetData;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -39,15 +40,10 @@ public class Data extends measurej2.Utils.getData{
          
          Prioritet= new PrioritetList();
          
-         FieldsPSI=new Vector();
-         FieldsPSI.addElement("Measure_ID");
-         FieldsPSI.addElement("MSK");
-         FieldsPSI.addElement("N");
-         FieldsPSI.addElement("Fmax");
-         FieldsPSI.addElement("Fmin");
-         FieldsPSI.addElement("Filtr_Freq");
-         FieldsPSI.addElement("R");
-         FieldsPSI.addElement("RR1");
+         
+         String [] FieldsPSIStr = new String[]{"Measure_ID","MSK","N","Fmax","Fmin","Filtr_Freq","R","RR1"};
+         FieldsPSI=new Vector(Arrays.asList(FieldsPSIStr));
+
          
          FieldsMSK = new Vector();
          FieldsMSK.addElement("MSK");
@@ -215,11 +211,11 @@ public class Data extends measurej2.Utils.getData{
            PrioritetGroup pr_group=(PrioritetGroup)pr_it.next();
            ArrayList Grouop1_list=getBloksWithGroup(MskDataAll,pr_group.getBegin()); //Получаем список резонаторов для начальной группы
            ArrayList Grouop2_list=getBloksWithGroup(MskDataAll,pr_group.getEnd()); // Получаем список резонаторов группы комплектовки
-           if (Grouop1_list.size()>0 & Grouop2_list.size()>0){ // Проверяем наличие резонаторов в группах отбора
+           if (!Grouop1_list.isEmpty() & !Grouop2_list.isEmpty()){ // Проверяем наличие резонаторов в группах отбора
                res1=getBlokMinR(Grouop1_list, false); // Получаем максимальный по сопротивлению резонатор
                Grouop2_list=getBloksWithDeltaF(Grouop2_list,res1); //отбираем резонаторы с разницей частот меньше 250
                res2=getBlokMaxR(Grouop2_list,!isR(res1),res1.get("N").toString()); // получаем минимальнй по сопротивлению резонатор
-               if (res2.size()>0){
+               if (!res2.isEmpty()){
                    result.add(res1);
                    result.add(res2);
                    break;
@@ -379,6 +375,7 @@ public class Data extends measurej2.Utils.getData{
        Vector temp=dat.getArray(usl, Fields);
        HashMap result_temp=(HashMap)temp.get(temp.size()-1);
        result=result_temp.get("ID").toString();
+       t.CloseDB();
        return result;
    }
 
@@ -394,6 +391,7 @@ public class Data extends measurej2.Utils.getData{
        data.put("DateTime", Utility.getDateStamp());
        data.put("Operator", LoginData.getUserFullName());
        t.Update(usl, data);
+       t.CloseDB();
        
    } 
     /**
@@ -420,6 +418,7 @@ public class Data extends measurej2.Utils.getData{
         GetData t = new GetData("Spektr_Komplekt_ID",MySqlHost);
         Vector temp=t.getArray(usl, FieldsSpektrID);
         result= new ArrayList(temp);
+        t.CloseDB();
         return result;   
     }
     
@@ -436,6 +435,7 @@ public class Data extends measurej2.Utils.getData{
         GetData t = new GetData("Spektr_Komplekt",MySqlHost);
         Vector temp=t.getArray(usl, FieldsSpektrKomplekt);
         result= new ArrayList(temp);
+        t.CloseDB();
         return result;
     }
     /**
@@ -460,6 +460,7 @@ public class Data extends measurej2.Utils.getData{
        usl.put("ID", "ID");
        usl.put("Value", ID);
        t1.delete(usl);
+       t1.CloseDB();
     }
 
     /**
@@ -472,6 +473,7 @@ public class Data extends measurej2.Utils.getData{
        usl.put("ID", "Komplekt_ID");
        usl.put("Value", ID);
        t.delete(usl);
+       t.CloseDB();
     }
     /**
      *Проверяет наличие ищзмерений ТЧХ в данных измерений Результат возвращается в параметр
@@ -479,9 +481,10 @@ public class Data extends measurej2.Utils.getData{
      */
     public void testMeasure(HashMap mes){
        Iterator it= mes.entrySet().iterator();
+       GetData t = null;
        while (it.hasNext()){
            Map.Entry data= (Map.Entry)it.next();
-           GetData t = new GetData("psidata",MySqlHost);
+           t = new GetData("psidata",MySqlHost);
            HashMap usl = new HashMap();
            usl.put("Sort", "0");
            usl.put("Measure_ID", data.getKey().toString());
@@ -491,7 +494,7 @@ public class Data extends measurej2.Utils.getData{
               while (it1.hasNext()){
                  HashMap datapsi= (HashMap)it1.next(); 
                  if (datapsi.get("Fmax")!=null & datapsi.get("Fmin")!=null){
-                     if (Double.valueOf(datapsi.get("Fmax").toString())!=0 || Double.valueOf(datapsi.get("Fmin").toString())!=0){
+                     if (Double.parseDouble(datapsi.get("Fmax").toString())!=0 || Double.parseDouble(datapsi.get("Fmin").toString())!=0){
                       test=true; 
                       break;
                      }
@@ -502,8 +505,9 @@ public class Data extends measurej2.Utils.getData{
              }
          HashMap Rdata=(HashMap) data.getValue();
          Rdata.put("PSI", test);
+         
        }
-       
+       t.CloseDB();
    } 
 
     /**
@@ -517,12 +521,7 @@ public class Data extends measurej2.Utils.getData{
            usl.put("Sort", "0");
            usl.put("MSK_ID", MSKID);
            Vector psi_result=t.getArray(usl, FieldsMSK);
-           if (psi_result.size()>0){
-               return true;
-           }
-           else {
-               return false;
-           }
+       return !psi_result.isEmpty();
    }
    
     /**
@@ -559,16 +558,16 @@ public class Data extends measurej2.Utils.getData{
            if (Type!=null){
                if (Freq==null){
                     if (freq.contains(nom_d)){
-                        if (Integer.valueOf(data.get("Count").toString())>0){
+                        if (Integer.parseInt(data.get("Count").toString())>0){
                             result.add(getMskListStr(data));
                             plusListCount(data.get("Count").toString(),nom_d);
                         }
                     }
                }
                else {
-                   float frq=Float.valueOf(Freq);
+                   float frq=Float.parseFloat(Freq);
                    if (frq==nom_d){
-                        if (Integer.valueOf(data.get("Count").toString())>0){
+                        if (Integer.parseInt(data.get("Count").toString())>0){
                             result.add(getMskListStr(data));  
                              plusListCount(data.get("Count").toString(),nom_d);
                         }
@@ -576,7 +575,7 @@ public class Data extends measurej2.Utils.getData{
                }
            }
            else {
-                if (Integer.valueOf(data.get("Count").toString())>0){
+                if (Integer.parseInt(data.get("Count").toString())>0){
                     result.add(getMskListStr(data));
                      plusListCount(data.get("Count").toString(),nom_d);
                 }  
@@ -594,7 +593,7 @@ public class Data extends measurej2.Utils.getData{
      */
     private float getNominalValue(String Nominal){
         float result;
-        result=Float.valueOf(Nominal);
+        result=Float.parseFloat(Nominal);
         result=Math.round(result*1000);
         result=result/1000; 
         return result;
@@ -685,6 +684,7 @@ public class Data extends measurej2.Utils.getData{
                 }
        }
        }
+       t.CloseDB();
        return result; 
     }
     /**
@@ -708,6 +708,7 @@ public class Data extends measurej2.Utils.getData{
         usl.put("Sort", "0");
         Vector temp=t.getArray(usl, FieldsCn);
         result= new ArrayList(temp);
+        t.CloseDB();
         return result;
     }
     /**
@@ -720,6 +721,7 @@ public class Data extends measurej2.Utils.getData{
        usl.put("ID", "MSK");
        usl.put("Value",Msk);
        t.Delete(usl);
+       
    }
 
     /**
@@ -735,7 +737,7 @@ public class Data extends measurej2.Utils.getData{
        data.put("Numbers", nums.getStr());
        data.put("Count", nums.getCount());
        s.Update(usl, data);
-       
+       s.CloseDB();
    }
 
     /**
@@ -750,9 +752,10 @@ public class Data extends measurej2.Utils.getData{
        usl.put("MSK", msk);
        usl.put("Sort", "0");
        HashMap temp= t.getRow(usl, FieldsMSK);    // Загружаем номера из БД
-       if (temp.size()>0){
+       if (!temp.isEmpty()){
            result.setNumbers(temp.get("Numbers").toString()); // Преобразовываем строку номеров в массив
        }
+       t.CloseDB();
        return result;
    }
     /**
@@ -764,17 +767,17 @@ public class Data extends measurej2.Utils.getData{
        String result="Не определено";
        HashMap borders=Options.getBorders();
        if (!F.isBlank()){
-          double Fd=Double.valueOf(F); 
-            if (Fd>=Double.valueOf(borders.get("GroupF_1_Min").toString()) & Fd<Double.valueOf(borders.get("GroupF_1_Max").toString())){
+          double Fd=Double.parseDouble(F); 
+            if (Fd>=Double.parseDouble(borders.get("GroupF_1_Min").toString()) & Fd<Double.parseDouble(borders.get("GroupF_1_Max").toString())){
                             result="I";
                         }
-                        else if (Fd>=Double.valueOf(borders.get("GroupF_2_Min").toString()) & Fd<=Double.valueOf(borders.get("GroupF_2_Max").toString())){
+                        else if (Fd>=Double.parseDouble(borders.get("GroupF_2_Min").toString()) & Fd<=Double.parseDouble(borders.get("GroupF_2_Max").toString())){
                             result="II";
                         }
-                        else if (Fd>Double.valueOf(borders.get("GroupF_3_Min").toString()) & Fd<=Double.valueOf(borders.get("GroupF_3_Max").toString())){
+                        else if (Fd>Double.parseDouble(borders.get("GroupF_3_Min").toString()) & Fd<=Double.parseDouble(borders.get("GroupF_3_Max").toString())){
                             result="III";
                         }
-                        else if (Fd>Double.valueOf(borders.get("GroupF_4_Min").toString()) & Fd<=Double.valueOf(borders.get("GroupF_4_Max").toString())){
+                        else if (Fd>Double.parseDouble(borders.get("GroupF_4_Min").toString()) & Fd<=Double.parseDouble(borders.get("GroupF_4_Max").toString())){
                             result="IV";
                         }
                         else {
@@ -827,6 +830,7 @@ public class Data extends measurej2.Utils.getData{
        Vector temp=t.getArrayDistinct(usl, "Type");
        ArrayList result= new <String>ArrayList(temp);
        result.add("Все");
+       t.CloseDB();
        return result;
    }
    //Получаем с БД список частот и позиций для данного фильтра
@@ -847,6 +851,7 @@ public class Data extends measurej2.Utils.getData{
        Fields.addElement("Freq");
        Fields.addElement("Position");
        Vector temp=t.getArray(usl, Fields);
+       t.CloseDB();
        ArrayList result= new ArrayList(temp);
        return result;
    }
