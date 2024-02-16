@@ -125,11 +125,11 @@ private ArrayList NomList;
         
     }
      /**
-     *Открытие формы 
+     *Открытие формы добавления данных в МСК 
      */
    private void OpenMskView(){
        if (MskView.getSelectedValue()!=null){
-         
+        /* 
           Data t = new Data();
           String[] temp=MskView.getSelectedValue().split(" ");
           viewData= new ViewDataFrame(this,t.LoadMSKData(temp[0]),MskView.getSelectedValue());
@@ -143,7 +143,29 @@ private ArrayList NomList;
              }
              viewData.setLocationRelativeTo(null);
               viewData.setVisible(true);
+         */
+        String[] temp=MskView.getSelectedValue().split(" ");
+        OpenMskView(temp[0]);
        }    
+   }
+   /**
+    * Открытие формы добавления данных в МСК
+    * @param Msk 
+    */
+   public void OpenMskView(String Msk){
+       if (!Msk.isBlank()){
+           Data t = new Data();
+          viewData= new ViewDataFrame(this,t.LoadMSKData(Msk),MskView.getSelectedValue()); 
+          Image image;
+           try {
+                 image = ImageIO.read(MeasureJ2.class.getResourceAsStream("Images/morion32.png"));
+                    viewData.setIconImage(image);
+             } catch (IOException ex) {
+            
+             }
+             viewData.setLocationRelativeTo(null);
+              viewData.setVisible(true);
+       }
    }
     /**
      * This method is called from within the constructor to initialize the form.

@@ -23,7 +23,7 @@ import java.text.MessageFormat;
 public class ViewDataFrame extends javax.swing.JFrame {
   private SelectMSKForm select;
   private final ArrayList Data;
-  private String msk;
+  private final String msk;
 
     /**
      * Creates new form ViewDataFrame

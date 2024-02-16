@@ -224,17 +224,21 @@ private MSKRecord msk;
 
     private void saveButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveButtonActionPerformed
         Document doc = MskData.getStyledDocument();
+        String MskStr=msk.getMskName();
     try {
+        
         doc.insertString(doc.getLength(),msk.SaveToSpektr()+"\n", mesStyle);
         main.UpdateMSKList(null,null);
+        main.OpenMskView(MskStr);
     } catch (BadLocationException ex) {
         Logger.getLogger(addMskFrame.class.getName()).log(Level.SEVERE, null, ex);
     }
-             
+       
         saveButton.setEnabled(false);
         edtMSKName.setText("");
         edtMeasureID.setText("");
         cmbMeasureID.removeAllItems();
+        
     }//GEN-LAST:event_saveButtonActionPerformed
 
     private void edtMSKNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_edtMSKNameActionPerformed
