@@ -8,6 +8,8 @@ package Opr.Spektr.Forms;
 import Opr.Spektr.BR_TableRender;
 import Opr.Spektr.BR_TableModel;
 import Opr.Spektr.Komplekt;
+import java.util.HashMap;
+import java.util.Map;
 import javax.swing.JTable;
 import measurej2.Utils.Utility;
 
@@ -67,6 +69,7 @@ public class KomplektFrame extends javax.swing.JFrame {
         jButton5 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
         switch_Button = new javax.swing.JButton();
+        ExcelButton = new javax.swing.JButton();
         jPanel5 = new javax.swing.JPanel();
         jScrollPane4 = new javax.swing.JScrollPane();
         BR1 = new javax.swing.JTable();
@@ -127,6 +130,15 @@ public class KomplektFrame extends javax.swing.JFrame {
             }
         });
 
+        ExcelButton.setBackground(new java.awt.Color(255, 255, 255));
+        ExcelButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/icons8-excel-50.png"))); // NOI18N
+        ExcelButton.setBorderPainted(false);
+        ExcelButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ExcelButtonActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
@@ -136,7 +148,9 @@ public class KomplektFrame extends javax.swing.JFrame {
                 .addComponent(jButton5)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(printButton, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(ExcelButton, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 580, Short.MAX_VALUE)
                 .addComponent(switch_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButton4)
@@ -148,9 +162,10 @@ public class KomplektFrame extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addComponent(switch_Button, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(printButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                    .addComponent(jButton4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addComponent(jButton5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(ExcelButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(19, 19, 19))
         );
 
@@ -335,6 +350,14 @@ public class KomplektFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_switch_ButtonActionPerformed
 
+    private void ExcelButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExcelButtonActionPerformed
+       Map<String, String> dataMap = new HashMap<>();
+        dataMap.put("Name", "John Doe");
+        dataMap.put("Age", "30");
+        dataMap.put("City", "New York"); 
+        Export.Excel.writeToExcel(dataMap, "D:\\123.xlsx");
+    }//GEN-LAST:event_ExcelButtonActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -375,6 +398,7 @@ public class KomplektFrame extends javax.swing.JFrame {
     private javax.swing.JTable BR2;
     private javax.swing.JTable BR3;
     private javax.swing.JTable BR4;
+    private javax.swing.JButton ExcelButton;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;

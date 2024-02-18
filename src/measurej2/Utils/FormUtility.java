@@ -5,9 +5,11 @@
 package measurej2.Utils;
 
 import java.awt.Color;
+import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
+import javax.swing.JList;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
@@ -58,6 +60,22 @@ public class FormUtility {
   SwingUtilities.updateComponentTreeUI(frm);
   frm.pack();
       }
-      
-
+ /**
+  * Ищет все элементы списка включающие заданную строку
+  * @param jList - исходный лист
+  * @param searchString - строка поиска
+  * @return  Список найденных элементов
+  */     
+ public static List<String> findElementsContainingString(JList<String> jList, String searchString) {
+        List<String> foundElements = new ArrayList<>();
+        
+        for (int i = 0; i < jList.getModel().getSize(); i++) {
+            String element = jList.getModel().getElementAt(i);
+            if (element.contains(searchString)) {
+                foundElements.add(element);
+            }
+        }
+        
+        return foundElements;
+    }
 }
