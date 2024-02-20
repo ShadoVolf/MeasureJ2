@@ -351,11 +351,8 @@ public class KomplektFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_switch_ButtonActionPerformed
 
     private void ExcelButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExcelButtonActionPerformed
-       Map<String, String> dataMap = new HashMap<>();
-        dataMap.put("Name", "John Doe");
-        dataMap.put("Age", "30");
-        dataMap.put("City", "New York"); 
-        Export.Excel.writeToExcel(dataMap, "D:\\123.xlsx");
+      String path = DiskUtils.FilesUtils.CurrentDir()+"\\"+Utility.getLocalDateStampForFile()+".xlsx";
+        Export.Excel.writeToExcel(KomplektData, path);
     }//GEN-LAST:event_ExcelButtonActionPerformed
 
     /**

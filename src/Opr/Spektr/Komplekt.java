@@ -361,7 +361,7 @@ public class Komplekt {
        else {
            addSerialToID();  // Обновляем данные на комплект в БД
            ArrayList k_data=t.LoadKomplektData(ID);  // загружаем резонаторы комплетка
-           if (k_data.size()>0){
+           if (!k_data.isEmpty()){
                t.removeSpektrData(ID);
            }
          }
@@ -446,7 +446,7 @@ public class Komplekt {
                 HashMap blok = (HashMap)blok_en.getValue();
                 HashMap blokN=(HashMap)blok.get("Blok1");
                 if (blokN!=null){
-                    if (blokN.size()>0){
+                    if (!blokN.isEmpty()){
                         ChangeNumbers.add(blokN.get("N").toString());
                         ChangeNumbersMSK.put(blokN.get("N").toString(), blokN.get("MSK").toString());
                     }
@@ -454,7 +454,7 @@ public class Komplekt {
                 }
                 blokN=(HashMap)blok.get("Blok2");
                 if (blokN!=null){
-                    if (blokN.size()>0){
+                    if (!blokN.isEmpty()){
                          ChangeNumbers.add(blokN.get("N").toString());
                          ChangeNumbersMSK.put(blokN.get("N").toString(), blokN.get("MSK").toString());
                     }
@@ -472,7 +472,7 @@ public class Komplekt {
     private void addSerialToID(){
         Data t = new Data();
         ArrayList temp=t.getSpektrIDOne(ID);
-        if (temp.size()>0){
+        if (!temp.isEmpty()){
            HashMap temp_h=(HashMap)temp.get(0);
            if (Serial_N!=null){
                if (!Serial_N.equals("")){
@@ -490,7 +490,7 @@ public class Komplekt {
     private void Load(){
         Data t = new Data();
         ArrayList temp=t.getSpektrIDOne(ID);  // Получаем данные комплекта
-        if (temp.size()>0){
+        if (!temp.isEmpty()){
             HashMap tr=(HashMap)temp.get(0);
             ArrayList k_data=t.LoadKomplektData(ID);  // загружаем резонаторы комплетка
             type=Integer.parseInt(tr.get("Type").toString());
@@ -498,7 +498,7 @@ public class Komplekt {
             if (tr.get("Serial_N")!=null){
                 Serial_N=tr.get("Serial_N").toString();
             }
-            if (k_data.size()>0){               
+            if (!k_data.isEmpty()){               
                  Freq=t.getFreqList(String.valueOf(type));  // Загружаем список частот блока
                  CreateBloks();                             //Создаем блоки
                   Iterator it=k_data.iterator();
@@ -533,7 +533,7 @@ public class Komplekt {
         HashMap result= new HashMap();
         Data t= new Data();
         ArrayList temp=t.LoadNumberData(MSK, N,false); // Загружаем данные ПСИ
-        if (temp.size()>0){
+        if (!temp.isEmpty()){
             result=(HashMap)temp.get(0);
             result.put("Cn", Cn);  // Доьбавляем данные по нагрузочной емкости
             result.put("MSK", MSK);     // Заменяем номер мск на реальный
@@ -592,7 +592,7 @@ public class Komplekt {
                CountAll++;
                temp.add(String.valueOf(Pos));
            }
-           if (Integer.valueOf(temp.get(0).toString())<0){
+           if (Integer.parseInt(temp.get(0).toString())<0){
                Collections.reverse(temp);
            }
            BR.put(BlockName, temp);

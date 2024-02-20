@@ -140,6 +140,16 @@ public class Utility {
     String result=formatForDateNow.format(date);
     return result;   
     }
+   /**
+    * Возвращает строчку локального времени для имен файлов
+    * @return 
+    */ 
+    public static String getLocalDateStampForFile(){
+     Date date = new Date();
+    SimpleDateFormat formatForDateNow = new SimpleDateFormat("dd_MM_yy hh_mm_ss");
+    String result=formatForDateNow.format(date);
+    return result;   
+    }
     public static Vector Hashmap_To_Vector(HashMap data){
         Vector result= new Vector();
         for (Iterator it = data.keySet().iterator(); it.hasNext();){
