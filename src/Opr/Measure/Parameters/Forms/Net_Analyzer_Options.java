@@ -501,7 +501,7 @@ private HashMap Options;
             Options.put("VNA_Ref", "INT");
         }
         if (REF_Corr.isSelected()){
-            Options.put("VNA_Ref_Corr", true);
+            Options.put("VNA_Ref_Corr", "1");
             Options.put("VNA_Ref_Value", REF_Value.getText()); 
         }
         Options.put("PRC_Type", PRC_TYPE.getSelectedItem().toString());

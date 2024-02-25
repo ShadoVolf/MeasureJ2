@@ -68,7 +68,7 @@ public class XML_DATA {
     public HashMap read_HashMap(){
         HashMap<String, String> result = new HashMap<>();
         try {
-            File file = new File(DiskUtils.CurrentDirectory.Get()+"//"+FileName+".xml");
+            File file = new File(DiskUtils.FilesUtils.CurrentDir()+"//"+FileName+".xml");
             DocumentBuilderFactory docFactory = DocumentBuilderFactory.newInstance();
             DocumentBuilder docBuilder = docFactory.newDocumentBuilder();
             Document doc = docBuilder.parse(file);
