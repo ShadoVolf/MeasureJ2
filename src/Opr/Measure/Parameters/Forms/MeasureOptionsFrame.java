@@ -23,6 +23,8 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
     private static Spur_Options_Frame spur;
     private static Mesaure_Scan_Options_Frame scan;
     private static BMode_Options_Frame bmode;
+    private static Measure_Parameters_Frame  par;
+    private static Spc_set_Frame  spc;
     public MeasureOptionsFrame(MeasureFrame Main) {
         main=Main;
         initComponents();
@@ -80,9 +82,9 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
         jCheckBox5 = new javax.swing.JCheckBox();
         jLabel17 = new javax.swing.JLabel();
         jTextField7 = new javax.swing.JTextField();
-        jButton6 = new javax.swing.JButton();
+        Spc_Button = new javax.swing.JButton();
         jLabel18 = new javax.swing.JLabel();
-        jButton7 = new javax.swing.JButton();
+        Measure_Parameters_Buttonn = new javax.swing.JButton();
         jLabel12 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
@@ -202,11 +204,21 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
 
         jLabel17.setText("Нормы");
 
-        jButton6.setText("Настройки");
+        Spc_Button.setText("Настройки");
+        Spc_Button.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Spc_ButtonActionPerformed(evt);
+            }
+        });
 
         jLabel18.setText("Измеряемые параметры");
 
-        jButton7.setText("Настройки");
+        Measure_Parameters_Buttonn.setText("Настройки");
+        Measure_Parameters_Buttonn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Measure_Parameters_ButtonnActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -275,8 +287,8 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
                                         .addComponent(jLabel18)
                                         .addGap(107, 107, 107)
                                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                            .addComponent(jButton6, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                            .addComponent(jButton7, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                                            .addComponent(Spc_Button, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(Measure_Parameters_Buttonn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -365,7 +377,7 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jComboBox6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel18)
-                    .addComponent(jButton7))
+                    .addComponent(Measure_Parameters_Buttonn))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel11)
@@ -377,7 +389,7 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
                     .addComponent(jLabel10)
                     .addComponent(Alg_Button)
                     .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton6)
+                    .addComponent(Spc_Button)
                     .addComponent(jCheckBox5))
                 .addContainerGap(19, Short.MAX_VALUE))
         );
@@ -570,6 +582,34 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
        
     }//GEN-LAST:event_BMode_Options_ButtonActionPerformed
 
+    private void Measure_Parameters_ButtonnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Measure_Parameters_ButtonnActionPerformed
+         par= new Measure_Parameters_Frame(this);
+                 
+       Image image;
+        try {
+            image = ImageIO.read(MeasureJ2.class.getResourceAsStream("Images/morion32.png"));
+              par.setIconImage(image);
+        } catch (IOException ex) {
+            
+        }
+        par.setLocationRelativeTo(null);
+        par .setVisible(true);
+    }//GEN-LAST:event_Measure_Parameters_ButtonnActionPerformed
+
+    private void Spc_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Spc_ButtonActionPerformed
+          spc= new Spc_set_Frame(this);
+                 
+       Image image;
+        try {
+            image = ImageIO.read(MeasureJ2.class.getResourceAsStream("Images/morion32.png"));
+              spc.setIconImage(image);
+        } catch (IOException ex) {
+            
+        }
+        spc.setLocationRelativeTo(null);
+        spc .setVisible(true); 
+    }//GEN-LAST:event_Spc_ButtonActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -608,13 +648,13 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Alg_Button;
     private javax.swing.JButton BMode_Options_Button;
+    private javax.swing.JButton Measure_Parameters_Buttonn;
     private javax.swing.JButton Save_OPTIONS;
     private javax.swing.JButton Scan_Options_Button;
+    private javax.swing.JButton Spc_Button;
     private javax.swing.JButton Spur_Options_Button;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JButton jButton7;
     private javax.swing.JButton jButton8;
     private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JCheckBox jCheckBox2;
