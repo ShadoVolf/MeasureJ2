@@ -70,6 +70,13 @@ public class Read extends ConectionDB{
        }
        return res;
    }
+   /**
+    * Получает таблицу с заданнными полями и условиями из БД
+    * @param usl условия
+    * @param Fields список полей
+    * @param Limit количество записей
+    * @return 
+    */
    public ArrayList Read (HashMap usl, List Fields, int Limit){
        var result= new ArrayList();
        if (ConnectionType.equals("HTTP")){
@@ -93,16 +100,31 @@ public class Read extends ConectionDB{
        }
        return result;
    }
-   
-   public Vector ReadDistinct(HashMap usl,String Field){
-       Vector result= new Vector();
+   /**
+    * Получает таблицу с не повторяещимися данными
+    * @param usl условия
+    * @param Field 
+    * @return 
+    */
+   public ArrayList ReadDistinct(HashMap usl,String Field){
+       ArrayList result=null;
         if (ConnectionType.equals("HTTP")){
           HashMap data = new HashMap();
            data.put("DB", "mySql");
           data.put("Table", table);
           data.put("Field", Field);
+          if (usl==null){
+              usl = new HashMap();
+              usl.put("Sort", "0");
+          }
+          else {
+              if (!usl.containsKey("Sort")){
+                 usl.put("Sort", "0"); 
+              }
+          }
           data.put("USL", usl); 
-            result=(Vector)Send.Data(data,"ReadTableDistinct", Host, port);
+            Vector res=(Vector)Send.Data(data,"ReadTableDistinct", Host, port);
+            result = new ArrayList(res);
        
         }
         else if(ConnectionType.equals("mySql")){
@@ -112,6 +134,9 @@ public class Read extends ConectionDB{
         }
        return result;
    }
+  
+  
+   
    public Integer Count(String Field,String usl){
        Integer result = null;
         if (ConnectionType.equals("HTTP")){

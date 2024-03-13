@@ -39,6 +39,9 @@ public class Data extends measurej2.Utils.getData{
       usl.put("Sort", "0");
       usl.put("Name", Name);
       HashMap data=t.getRow(usl, Fields);
+      if (data.isEmpty()){
+          measurej2.Utils.Message.ShowWarning("Отсутсвует специфиукация "+ Name);
+      }
       result= data.get("ID").toString();
       return result;
   }

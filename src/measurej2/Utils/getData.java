@@ -18,7 +18,7 @@ public abstract class getData {
   public getData(){
         ConType=measurej2.Options.Options.getConnectionType();
         Host=measurej2.Options.Options.getApplication().get("IP").toString();
-        Port=Integer.valueOf(measurej2.Options.Options.getApplication().get("Port").toString());
+        Port=Integer.parseInt(measurej2.Options.Options.getApplication().get("Port").toString());
         MSHost=measurej2.Options.Options.getMSSQL().get("IP").toString();
         MySqlHost=measurej2.Options.Options.getMySQLWrite().get("IP").toString();
     }

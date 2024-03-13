@@ -507,7 +507,9 @@ public class Data extends measurej2.Utils.getData{
          Rdata.put("PSI", test);
          
        }
-       t.CloseDB();
+       if (t!=null){
+            t.CloseDB();
+       }   
    } 
 
     /**
@@ -827,8 +829,8 @@ public class Data extends measurej2.Utils.getData{
        GetData t = new GetData("Spektr_Blocks",MySqlHost);
        HashMap usl= new HashMap();
        usl.put("Sort", "Type");
-       Vector temp=t.getArrayDistinct(usl, "Type");
-       ArrayList result= new <String>ArrayList(temp);
+       ArrayList result=t.getArrayDistinct(usl, "Type");
+       //ArrayList result= new <String>ArrayList(temp);
        result.add("Все");
        t.CloseDB();
        return result;

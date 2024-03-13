@@ -44,6 +44,22 @@ public class Utility {
         
         return result;
     }
+    /**
+     * Преобразует данные полученные ид БД в ыормате List<HashMap> в формат HashMap
+     * @param list - массив данных
+     * @param key - название строки ключа
+     * @param value -  название строки значения
+     * @return 
+     */
+    public static HashMap Table_To_HashMap(ArrayList<HashMap> list, String key, String value){
+        HashMap result = new HashMap();
+        for (HashMap rec:list){
+            result.put(rec.get(key).toString(), rec.get(value));
+        }
+        
+        
+        return result;
+    }
    
     public static String HashMapKeyToString(HashMap data){
         String result = "";
@@ -95,6 +111,12 @@ public class Utility {
         
         return result;
     } 
+   /**
+    * Преобразует данные из формата DataFraim ArrrayList из HashMap в Список ArrayList заданных полей
+    * @param data данные таблица
+    * @param Field - поле выборки
+    * @return 
+    */
     public static ArrayList Table_To_ArrayList(ArrayList data, String Field){
         ArrayList result= new ArrayList();
         for (var tempdata:data){

@@ -5,9 +5,11 @@
  */
 package Opr.Delivery;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Vector;
 import measurej2.Utils.DB.Read;
+import measurej2.Utils.FormUtility;
 
 /**
  *
@@ -148,11 +150,7 @@ WareHouseDeliveryForm Main;
        Read re= new Read("delivery");
        HashMap usl= new HashMap();
        usl.put("Sort", "0");
-       jComboBox1.removeAllItems();
-       Vector data=re.ReadDistinct(usl, "Transaction_Code");
-       for (int i=0;i<data.size();i++){
-           jComboBox1.addItem(data.get(i).toString());
-       }
+       FormUtility.setCombo(jComboBox1, re.ReadDistinct(usl, "Transaction_Code"));
    }
     /**
      * @param args the command line arguments

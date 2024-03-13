@@ -106,13 +106,28 @@ public class Data extends measurej2.Utils.getData{
         String EndStr = End_Number.substring(2);
         ArrayList Fields = new ArrayList(Arrays.asList(this.temp1));
         for (int i = Integer.parseInt(BeginStr); i <= Integer.parseInt(EndStr); i++){
-            usl.put("N", SerialN+String.valueOf(i));
+            String new_serial;
+          if (i<10){
+            new_serial = SerialN+"000"+  String.valueOf(i);
+          }
+          else if(i>=10 & i< 100){
+             new_serial = SerialN+"00"+  String.valueOf(i); 
+          }
+          else if(i>=100 & i<1000){
+              new_serial = SerialN+"0"+  String.valueOf(i); 
+          }
+          else {
+            new_serial = SerialN+ String.valueOf(i);   
+          }
+            usl.put("N", new_serial);
             ArrayList psi_result = t1.getList(usl, Fields);
                 for (Object row:psi_result){
                    HashMap data= (HashMap)row; 
-                   if (!result.containsKey(data.get("Measure_ID").toString())){
-                        result.put(data.get("Measure_ID").toString(), data);
-                   }
+                   if (data.get("Measure_ID")!=null){
+                        if (!result.containsKey(data.get("Measure_ID").toString())){
+                             result.put(data.get("Measure_ID").toString(), data);
+                        }
+                   }   
                 }
         }
         return result;
@@ -379,17 +394,18 @@ public class Data extends measurej2.Utils.getData{
         Vector result=t1.getArray(usl, Fields);
         return result;
     } 
+    // Обновляет данные в таблице psi в заданном поле Field
      public void UpdatePsiData(String Field, ArrayList Data){
          Iterator it= Data.iterator();
          while (it.hasNext()){
-             HashMap temp= (HashMap)it.next();
+             HashMap temp_1= (HashMap)it.next();
              HashMap usl= new HashMap();
-             usl.put("N", temp.get("N").toString());
-             usl.put("Measure_ID", temp.get("Measure_ID").toString());
+             usl.put("N", temp_1.get("N").toString());
+             usl.put("Measure_ID", temp_1.get("Measure_ID").toString());
              HashMap data = new HashMap();
-             if (temp.get(Field)!=null){
-                 if (!temp.get(Field).toString().isBlank()){
-                    data.put(Field, temp.get(Field)); 
+             if (temp_1.get(Field)!=null){
+                 if (!temp_1.get(Field).toString().isBlank()){
+                    data.put(Field, temp_1.get(Field)); 
                  }
                  else {
                    data.put(Field, "0");  

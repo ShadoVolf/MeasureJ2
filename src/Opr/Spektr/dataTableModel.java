@@ -49,7 +49,7 @@ public class dataTableModel extends AbstractTableModel {
      return columnHeaders;
  }
  public void removeRow(int rowIndex){
-     if (rowIndex<tableData.size()){
+     if (rowIndex<tableData.size() & rowIndex!=-1){
         tableData.remove(rowIndex);
         fireTableRowsDeleted(rowIndex,rowIndex);
         tt.chanheValue();

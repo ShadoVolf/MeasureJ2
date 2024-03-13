@@ -164,8 +164,8 @@ public class ViewDataFrame extends javax.swing.JFrame {
        dataTableModel tbm=(dataTableModel)viewDataTable.getModel();
        t.UpdatePsiData("Filtr_Freq",tbm.getData());
        Opr.Spektr.Data t1= new Opr.Spektr.Data();
-       String[] msk_st=msk.split(" ");
-       t1.UpdateMSKNumbers(msk_st[0], tbm.getNumbers());
+       //String[] msk_st=msk.split(" ");
+       t1.UpdateMSKNumbers(msk, tbm.getNumbers());
        
     }//GEN-LAST:event_SaveButtonActionPerformed
 

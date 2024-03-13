@@ -91,26 +91,26 @@ public class ShowServers extends javax.swing.JFrame {
          jLabel14.setText(t.get("Port").toString());
          jLabel13.setText(measurej2.Options.Options.getConnectionType());
          
-         if (measurej2.Options.Options.getApplication().size()>0){
+         if (!measurej2.Options.Options.getApplication().isEmpty()){
              jLabel15.setText(measurej2.Options.Options.getApplication().get("IP").toString());
              jLabel16.setText(measurej2.Options.Options.getApplication().get("Port").toString());
          }
          
-          if (measurej2.Options.Options.getMySQLRead().size()>0){
+          if (!measurej2.Options.Options.getMySQLRead().isEmpty()){
              jLabel22.setText(measurej2.Options.Options.getMySQLRead().get("IP").toString());
              jLabel23.setText(measurej2.Options.Options.getMySQLRead().get("Port").toString());
          }
-           if (measurej2.Options.Options.getMySQLWrite().size()>0){
+           if (!measurej2.Options.Options.getMySQLWrite().isEmpty()){
              jLabel24.setText(measurej2.Options.Options.getMySQLWrite().get("IP").toString());
              jLabel25.setText(measurej2.Options.Options.getMySQLWrite().get("Port").toString());
          }
            
-          if (measurej2.Options.Options.getMSSQL().size()>0){
+          if (!measurej2.Options.Options.getMSSQL().isEmpty()){
              jLabel27.setText(measurej2.Options.Options.getMSSQL().get("IP").toString());
              jLabel28.setText(measurej2.Options.Options.getMSSQL().get("Port").toString());
          }
           if (measurej2.Options.Options.getFTP()!=null){
-             if (measurej2.Options.Options.getFTP().size()>0){
+             if (!measurej2.Options.Options.getFTP().isEmpty()){
                  jLabel30.setText(measurej2.Options.Options.getFTP().get("IP").toString());
                  jLabel31.setText(measurej2.Options.Options.getFTP().get("Port").toString());
             } 
@@ -133,7 +133,7 @@ public class ShowServers extends javax.swing.JFrame {
 
     public static void loadList(String Type){
       ArrayList servers=Options.ServerList.getServerList(Type);
-       if (servers.size()>0){
+       if (!servers.isEmpty()){
             for (Object server:servers){
                 HashMap temp=(HashMap)server;
                 ServerArray.add(temp.get("IP").toString());

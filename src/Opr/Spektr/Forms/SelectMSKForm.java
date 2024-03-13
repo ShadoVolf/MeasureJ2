@@ -165,7 +165,7 @@ private ArrayList NomList;
    public void OpenMskView(String Msk){
        if (!Msk.isBlank()){
            Data t = new Data();
-          viewData= new ViewDataFrame(this,t.LoadMSKData(Msk),MskView.getSelectedValue()); 
+          viewData= new ViewDataFrame(this,t.LoadMSKData(Msk),Msk); 
           Image image;
            try {
                  image = ImageIO.read(MeasureJ2.class.getResourceAsStream("Images/morion32.png"));
