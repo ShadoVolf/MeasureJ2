@@ -879,13 +879,13 @@ public void SaveKomplekt_(){
          AppendLogText("Запущен подбор блоков для комплекта...");
        MSK.PSI.Data dat= new MSK.PSI.Data ();
        int NomCount=Integer.parseInt(NomCount_edt.getText());
-       if (KomplektData.getNominalCount()>NomCount){  // Проверяем количество доступных номиналов
+       if (KomplektData.getNominalCount()>=NomCount){  // Проверяем количество доступных номиналов
            String temp=String.valueOf(KomplektData.getNominalCount()-Integer.parseInt(NomCount_edt.getText()));
           AppendLogText("Отсутсвует номиналов - "+temp); 
           Data t= new Data();
           ArrayList nom=Data.testNominals(KomplektData.getFreqList(), NomList); // Проверяем какие номиналы отсуствуют
           if (nom!=null){                                 
-              if (nom.size()>0){
+              if (!nom.isEmpty()){
                   Iterator it=nom.iterator();
                   while (it.hasNext()){
                      AppendLogText(it.next().toString());   // Выводим данные в лог.
@@ -902,7 +902,7 @@ public void SaveKomplekt_(){
               if (Blok_temp.size()>1){ 
               HashMap res=(HashMap)Blok_temp.get(0);   
              
-              if (res.size()>0){                  //Добавляем данные в ЛОГ
+              if (!res.isEmpty()){                  //Добавляем данные в ЛОГ
                 String Msk=dat.getMskfromMarker(res.get("N").toString());  // Получаем реальный номер МСК
                 AppendLogText("1: "+res.get("N").toString()+"  МСК "+Msk);
                 res.put("MSK", Msk);                                        //Заменяем номер МСК в данных
@@ -912,7 +912,7 @@ public void SaveKomplekt_(){
               }
               
                 res=(HashMap)Blok_temp.get(1);
-                if (res.size()>0){
+                if (!res.isEmpty()){
                     String Msk=dat.getMskfromMarker(res.get("N").toString()); // Получаем реальный номер МСК
                    AppendLogText("2: "+res.get("N").toString()+"  МСК "+Msk); 
                    res.put("MSK", Msk);                                        //Заменяем номер МСК в данных

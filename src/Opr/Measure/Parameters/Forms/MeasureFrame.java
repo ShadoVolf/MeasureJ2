@@ -30,6 +30,7 @@ public class MeasureFrame extends javax.swing.JFrame {
  private boolean vna_show=false;
  private static Net_Analyzer_Options vna_options;
  private static MeasureOptionsFrame measure_options;
+ private static Callibration_Make_Frame call;
  private final SelectFrame main;
     /**
      * Creates new form MeasureFrame
@@ -518,7 +519,17 @@ public class MeasureFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_Measure_Options_ButtonActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        
+         call= new Callibration_Make_Frame(this);
+                 
+       Image image;
+        try {
+            image = ImageIO.read(MeasureJ2.class.getResourceAsStream("Images/morion32.png"));
+             call.setIconImage(image);
+        } catch (IOException ex) {
+            
+        }
+       call.setLocationRelativeTo(null);
+       call.setVisible(true);
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**

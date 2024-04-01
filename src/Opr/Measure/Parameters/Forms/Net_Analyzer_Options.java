@@ -89,7 +89,8 @@ private HashMap Options;
                                VNA_ref.setSelected(false);
                            }
                            if (Options.containsKey("VNA_Ref_Corr")){
-                               REF_Corr.setSelected((Boolean)Options.get("VNA_Ref_Corr"));
+                               
+                               REF_Corr.setSelected(Boolean.parseBoolean(Options.get("VNA_Ref_Corr").toString()));
                                REF_Value.setText(Options.get("VNA_Ref_Value").toString());
                            }
                             

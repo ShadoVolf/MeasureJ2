@@ -25,13 +25,17 @@
             <file>file:/D:/user/Documents/NetBeansProjects/MeasureJ2/src/Opr/Spektr/Data.java</file>
         </group>
         <group>
-            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Export/Excel.java</file>
-            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Spektr/Forms/addMskFrame.java</file>
-            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Spektr/Forms/ViewDataFrame.java</file>
-            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Spektr/Forms/KomplektFrame.java</file>
-            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Spektr/Komplekt.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Spc.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Spc_Scan_Options.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Freq.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Forms/MeasureOptionsFrame.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/measurej2/Utils/Forms/warningMesFrame.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Forms/MeasureFrame.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Forms/Callibration_Main_Frame.java</file>
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Spektr/Data.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Spc_Data.java</file>
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Spektr/Forms/SelectMSKForm.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/measurej2/Conection/ConnectToServers.java</file>
         </group>
     </open-files>
 </project-private>
