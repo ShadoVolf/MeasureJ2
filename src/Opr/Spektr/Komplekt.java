@@ -94,7 +94,7 @@ public class Komplekt {
              addChangeNumber(oldRes.get("N").toString(),oldRes.get("MSK").toString());// Добавляем резонатор в список измененых номеров.    
         }
         Blok.put(blok, res);
-        return res.size()>0;
+        return !res.isEmpty();
     }
     /**
      * Добавляет или заменяет блок комплекта на указанной позиции
@@ -155,7 +155,7 @@ public class Komplekt {
         String MSK=dat.getMskfromMarker(N); // Получаем номер МСК резонатора
         Data t = new Data();
         ArrayList temp=t.LoadNumberData(MSK, N,true); // Загружаем данные ПСИ
-        if (temp.size()>0){
+        if (!temp.isEmpty()){
             result=(HashMap)temp.get(0);
             result.put("Cn", getCn(result));  // Доьбавляем данные по нагрузочной емкости
             result.put("MSK", MSK);     // Заменяем номер мск на реальный
@@ -183,7 +183,7 @@ public class Komplekt {
      * @param Msk - Номер МСК
      */
     private void addChangeNumber(String N, String Msk){
-        if (ChangeNumbers.size()>0){
+        if (!ChangeNumbers.isEmpty()){
             if (!ChangeNumbers.contains(N)){
                 ChangeNumbers.add(N);
                 ChangeNumbersMSK.put(N, Msk);
@@ -466,6 +466,38 @@ public class Komplekt {
         }
       
   }
+    /**
+     * Возвращает список пустых позиций в комплекте.
+     * @return 
+     */
+    public ArrayList getEmptyPos(){
+        ArrayList result = new ArrayList();
+        Iterator it= Bloks.entrySet().iterator();
+        while (it.hasNext()){
+            Map.Entry blok_en=(Map.Entry)it.next();
+                HashMap blok = (HashMap)blok_en.getValue();
+                HashMap blok1=(HashMap)blok.get("Blok1");
+                if (blok1==null){
+                    HashMap temp = new HashMap();
+                    temp.put("Position", blok.get("Position").toString());
+                    temp.put("Freq", blok.get("Freq").toString());
+                    result.add(temp);
+                     
+                }
+                else {
+                     HashMap blok2=(HashMap)blok.get("Blok2");   
+                    if (blok2==null){
+                        HashMap temp = new HashMap();
+                        temp.put("Position", blok.get("Position").toString());
+                        temp.put("Freq", blok.get("Freq").toString());
+                        result.add(temp);
+                     
+                      }
+                }
+            
+        }
+        return result;
+    }
     /**
      * Обновляет данные о серийном номере комплекта в БД
      */

@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.Cell;
@@ -170,7 +171,7 @@ public class Excel {
         org.apache.poi.ss.usermodel.Sheet sheet = workbook.createSheet("Спектр Блоки");
         org.apache.poi.ss.usermodel.Sheet sheet1 = workbook.createSheet("Спектр МСК");
         org.apache.poi.ss.usermodel.Sheet sheet2 = workbook.createSheet("Спектр Частоты");
-        
+        org.apache.poi.ss.usermodel.Sheet sheet3 = workbook.createSheet("Списание МСК");
         Row row = sheet.createRow(0);
         row.createCell(0).setCellValue("Таблица подбора блоков с п.э.  Для ФП2Р1-731-___  №___");
         
@@ -179,6 +180,94 @@ public class Excel {
         
         Row row2 = sheet2.createRow(0);
         row2.createCell(0).setCellValue("Таблица подбора блоков с частотами.  Для ФП2Р1-731-___  №___");
+        //Создание листа списания МСК
+        Row row3 = sheet3.createRow(0);
+        row3.createCell(0).setCellValue("Таблица списания МСК");
+        Row row3Head = sheet3.createRow(1);
+        //Создаем заголовки
+        Cell cell3 = row3Head.createCell(0);
+        cell3.setCellValue("№№");
+        cell3.setCellStyle(styleHeader);
+        cell3 = row3Head.createCell(1);
+        cell3.setCellValue("МСК");
+        cell3.setCellStyle(styleHeader);
+        cell3 = row3Head.createCell(2);
+        cell3.setCellValue("Количество, шт.");
+        cell3.setCellStyle(styleHeader);
+        cell3 = row3Head.createCell(3);
+        cell3.setCellValue("Номера");
+        cell3.setCellStyle(styleHeader);
+        sheet3.setColumnWidth(1, 15*256);
+        sheet3.setColumnWidth(2, 20*256);
+        sheet3.setColumnWidth(3, 100*256);
+        //Добавляем данные
+        HashMap blocks =  data.getBloks();
+        Iterator it = blocks.entrySet().iterator();
+        HashMap MskList = new HashMap();
+        while (it.hasNext()){
+            Map.Entry blok_en= (Map.Entry)it.next();
+            HashMap temp=(HashMap)blok_en.getValue();
+            HashMap block1 = (HashMap)temp.get("Blok1");
+            if (block1!=null){
+                if (block1.containsKey("MSK")){
+                    HashMap tempMsk = new HashMap();
+                    tempMsk.put("MSK", block1.get("MSK").toString());
+                    if (MskList.containsKey(block1.get("MSK").toString())){
+                        HashMap tempCount = (HashMap)MskList.get(block1.get("MSK").toString());
+                        double count = Double.parseDouble(tempCount.get("Count").toString());
+                        count++;
+                        tempMsk.put("Count", String.valueOf(count));
+                        String Numbers = tempCount.get("Numbers").toString();
+                        Numbers = Numbers+ ", "+block1.get("N").toString();
+                        tempMsk.put("Numbers", Numbers);
+                    }
+                    else {
+                       tempMsk.put("Count", "1"); 
+                       tempMsk.put("Numbers", block1.get("N").toString());
+                    }
+                 MskList.put(block1.get("MSK").toString(), tempMsk );
+                }
+            }
+           HashMap block2 = (HashMap)temp.get("Blok2"); 
+           if (block2!=null){
+                if (block2.containsKey("MSK")){
+                    HashMap tempMsk = new HashMap();
+                    tempMsk.put("MSK", block2.get("MSK").toString());
+                    if (MskList.containsKey(block2.get("MSK").toString())){
+                        HashMap tempCount = (HashMap)MskList.get(block2.get("MSK").toString());
+                        double count = Double.parseDouble(tempCount.get("Count").toString());
+                        count++;
+                        tempMsk.put("Count", String.valueOf(count));
+                        String Numbers = tempCount.get("Numbers").toString();
+                        Numbers = Numbers+ ", "+block2.get("N").toString();
+                        tempMsk.put("Numbers", Numbers);
+                    }
+                    else {
+                       tempMsk.put("Count", "1"); 
+                       tempMsk.put("Numbers", block2.get("N").toString());
+                    }
+                      MskList.put(block2.get("MSK").toString(), tempMsk );
+                }
+              
+            }
+        }
+        //Выводим на печать
+        Iterator it1 = MskList.entrySet().iterator();
+        int countmsk=2;
+        while(it1.hasNext()){
+            Map.Entry msk_en= (Map.Entry)it1.next();
+            HashMap msk=(HashMap)msk_en.getValue();
+            Row row3Data = sheet3.createRow(countmsk);
+            cell3 = row3Data.createCell(0);
+            cell3.setCellValue(String.valueOf(countmsk-2));
+            cell3 = row3Data.createCell(1);
+            cell3.setCellValue(msk.get("MSK").toString());
+            cell3 = row3Data.createCell(2);
+            cell3.setCellValue(msk.get("Count").toString());
+            cell3 = row3Data.createCell(3);
+            cell3.setCellValue(msk.get("Numbers").toString());  
+            countmsk++;
+        }
         
         CellRangeAddress mergedCellRange = new CellRangeAddress(0, 0, 0, 27);
         sheet.addMergedRegion(mergedCellRange);
@@ -190,6 +279,7 @@ public class Excel {
         Row rowBR = sheet.createRow(1);
         Row rowBR1 = sheet1.createRow(1);
         Row rowBR2 = sheet2.createRow(1);
+        
         sheet.createRow(2);
         sheet1.createRow(2); 
         sheet2.createRow(2);

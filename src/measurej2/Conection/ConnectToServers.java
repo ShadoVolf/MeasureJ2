@@ -90,13 +90,13 @@ public class ConnectToServers {
               measurej2.Options.Options.setAppsStatus(true);
               measurej2.Options.Options.setConnectionType("HTTP");
          //***************************************************     
-       if (tempserver.get("ID").toString().equals("1")){
+      /*if (tempserver.get("ID").toString().equals("1")){
                  measurej2.Options.Options.setApplication(tempserver);  
               }
-         
+       */ 
          //***************************************************************  
           //*******************************************************************
-         /*if (measurej2.Options.Options.getApplication()!=null){
+        if (measurej2.Options.Options.getApplication()!=null){
                    if (Long.valueOf(measurej2.Options.Options.getApplication().get("AccessTime").toString())>Long.valueOf(tempserver.get("AccessTime").toString())){
                   // if(measurej2.Options.Options.getApplication().get("IP").toString().equals("127.0.0.1")){
                     measurej2.Options.Options.setApplication(tempserver);   
@@ -105,7 +105,7 @@ public class ConnectToServers {
               else {
               measurej2.Options.Options.setApplication(tempserver);
               }
-         */
+         
        //***************************************************************************************
           
           }

@@ -78,11 +78,6 @@
                               </Group>
                           </Group>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Group type="102" alignment="1" attributes="0">
-                                  <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="viewF_Button" min="-2" pref="35" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="76" max="-2" attributes="0"/>
-                              </Group>
                               <Group type="102" attributes="0">
                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                       <Group type="102" alignment="0" attributes="0">
@@ -117,6 +112,21 @@
                                   </Group>
                                   <EmptySpace min="-2" pref="84" max="-2" attributes="0"/>
                               </Group>
+                              <Group type="102" alignment="1" attributes="0">
+                                  <EmptySpace min="-2" pref="101" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Group type="102" alignment="1" attributes="0">
+                                          <Component id="viewF_Button" min="-2" pref="35" max="-2" attributes="0"/>
+                                          <EmptySpace min="-2" pref="76" max="-2" attributes="0"/>
+                                      </Group>
+                                      <Group type="102" alignment="1" attributes="0">
+                                          <Component id="WorkButton1" min="-2" pref="67" max="-2" attributes="0"/>
+                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                          <Component id="WorkButton" min="-2" pref="61" max="-2" attributes="0"/>
+                                          <EmptySpace min="-2" pref="210" max="-2" attributes="0"/>
+                                      </Group>
+                                  </Group>
+                              </Group>
                           </Group>
                       </Group>
                   </Group>
@@ -145,8 +155,6 @@
                       </Group>
                   </Group>
                   <EmptySpace max="32767" attributes="0"/>
-                  <Component id="WorkButton" min="-2" pref="67" max="-2" attributes="0"/>
-                  <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Component id="optButton" min="-2" pref="67" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Component id="NewFiltrID_button" min="-2" pref="58" max="-2" attributes="0"/>
@@ -188,9 +196,9 @@
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" attributes="0">
-                                  <Component id="deleteMskButton" min="-2" pref="29" max="-2" attributes="0"/>
-                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                  <Component id="jButton1" min="-2" pref="39" max="-2" attributes="0"/>
+                                  <Component id="deleteMskButton" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
+                                  <Component id="jButton1" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
                                   <Component id="switch_Button" min="-2" max="-2" attributes="0"/>
                               </Group>
@@ -243,8 +251,10 @@
                                               <Component id="typeCmb" min="-2" pref="31" max="-2" attributes="0"/>
                                               <Component id="viewF_Button" min="-2" pref="31" max="-2" attributes="0"/>
                                           </Group>
+                                          <EmptySpace max="32767" attributes="0"/>
+                                          <Component id="WorkButton1" min="-2" pref="57" max="-2" attributes="0"/>
                                       </Group>
-                                      <Group type="102" alignment="1" attributes="0">
+                                      <Group type="102" attributes="0">
                                           <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                                           <Component id="WorkButton" min="-2" pref="57" max="-2" attributes="0"/>
                                       </Group>
@@ -261,8 +271,10 @@
                                       <Component id="viewKomplekt" alignment="1" min="-2" pref="57" max="-2" attributes="0"/>
                                       <Component id="openDataButton" alignment="1" min="-2" pref="57" max="-2" attributes="0"/>
                                       <Component id="delButton" alignment="1" min="-2" max="-2" attributes="0"/>
-                                      <Component id="NewFiltrID_button" alignment="1" min="-2" max="-2" attributes="0"/>
-                                      <Component id="optButton" alignment="1" min="-2" pref="57" max="-2" attributes="0"/>
+                                      <Group type="103" alignment="1" groupAlignment="0" max="-2" attributes="0">
+                                          <Component id="NewFiltrID_button" alignment="1" max="32767" attributes="0"/>
+                                          <Component id="optButton" alignment="1" min="-2" pref="57" max="-2" attributes="0"/>
+                                      </Group>
                                   </Group>
                               </Group>
                           </Group>
@@ -625,7 +637,7 @@
               <Color blue="ff" green="ff" red="ff" type="rgb"/>
             </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/measurej2/Images/Icons/&#x428;&#x435;&#x441;&#x442;&#x435;&#x440;&#x435;&#x43d;&#x43a;&#x430;48.png"/>
+              <Image iconType="3" name="/measurej2/Images/Icons/icons8-options-60.png"/>
             </Property>
             <Property name="toolTipText" type="java.lang.String" value="&#x43d;&#x430;&#x441;&#x442;&#x440;&#x43e;&#x439;&#x43a;&#x438;"/>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -789,6 +801,29 @@
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="SearchRightActionPerformed"/>
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="WorkButton1">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb"/>
+            </Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/measurej2/Images/Icons/repeat_50_color.png"/>
+            </Property>
+            <Property name="toolTipText" type="java.lang.String" value="&#x41f;&#x43e;&#x432;&#x442;&#x43e;&#x440;&#x43d;&#x430;&#x44f; &#x43f;&#x43e;&#x434;&#x431;&#x43e;&#x440;&#x43a;&#x430; &#x431;&#x43b;&#x43e;&#x43a;&#x43e;&#x432;"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                <LineBorder>
+                  <Color PropertyName="color" blue="66" green="ff" red="33" type="rgb"/>
+                </LineBorder>
+              </Border>
+            </Property>
+            <Property name="borderPainted" type="boolean" value="false"/>
+            <Property name="name" type="java.lang.String" value="" noResource="true"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="WorkButton1ActionPerformed"/>
           </Events>
         </Component>
       </SubComponents>

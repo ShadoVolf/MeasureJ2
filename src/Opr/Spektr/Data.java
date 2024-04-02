@@ -534,6 +534,18 @@ public class Data extends measurej2.Utils.getData{
    public ArrayList LoadMSKList(){
        return LoadMSKList(null,null);
    }
+   /**
+    * Возвращает количество резонаторов для данного типа фильтра и номинала.
+    * @param Type
+    * @param Freq
+    * @return 
+    */
+   public double getNominalCount(String Type, String Freq){
+       double result = 0;
+      LoadMSKList(Type, Freq);
+       result =  ResCount;
+       return result;
+   }
     /**
      * Получаем с БД список МСК для заданного типа фильтра и/или с заданным номиналом резонатора
      * @param Type Тип фильтра
@@ -639,7 +651,7 @@ public class Data extends measurej2.Utils.getData{
         Iterator it=data.iterator();
         while (it.hasNext()){
             HashMap temp=(HashMap)it.next();
-            result.add(Float.parseFloat(temp.get("Freq").toString()));
+            result.add(Float.valueOf(temp.get("Freq").toString()));
         }
         return result;
     }
@@ -648,6 +660,7 @@ public class Data extends measurej2.Utils.getData{
      *
      * @param Msk - Номер МСК
      * @param N -  номер резонатора
+     * @param isExist
      * @return Массив ArrayList содержащий одлин элемент с данным на резонатор в HashMap
      */
     public ArrayList LoadNumberData(String Msk, String N, boolean isExist){
@@ -658,7 +671,7 @@ public class Data extends measurej2.Utils.getData{
        usl.put("MSK", Msk);
      
        HashMap temp=t.getRow(usl, FieldsMSK);
-       if (temp.size()>0){
+       if (!temp.isEmpty()){
         String MeasureID=temp.get("Measure_ID").toString();
         GetData t1= new GetData("psidata",MySqlHost);
         HashMap usl1= new HashMap();
@@ -801,12 +814,12 @@ public class Data extends measurej2.Utils.getData{
        String result="Не определено";
        HashMap borders=Options.getBorders();
        if (!Fmax.isBlank() & !Fmin.isBlank()){
-               double FmaxD=Double.valueOf(Fmax);
-               double FminD=Double.valueOf(Fmin);
-               boolean UslAmin=(FminD>=Double.valueOf(borders.get("GroupA_Fmin_min").toString()) & FminD<Double.valueOf(borders.get("GroupA_Fmin_max").toString()));
-               boolean UslAmax=(FmaxD<=Double.valueOf(borders.get("GroupA_Fmax_max").toString()) & FmaxD>Double.valueOf(borders.get("GroupA_Fmax_min").toString()));
-               boolean UslBmin=(FminD>Double.valueOf(borders.get("GroupB_Fmin_min").toString()) & FminD<Double.valueOf(borders.get("GroupA_Fmin_max").toString()));
-               boolean UslBmax=(FmaxD<Double.valueOf(borders.get("GroupB_Fmax_max").toString()) & FmaxD>Double.valueOf(borders.get("GroupA_Fmax_min").toString()));
+               double FmaxD=Double.parseDouble(Fmax);
+               double FminD=Double.parseDouble(Fmin);
+               boolean UslAmin=(FminD>=Double.parseDouble(borders.get("GroupA_Fmin_min").toString()) & FminD<Double.parseDouble(borders.get("GroupA_Fmin_max").toString()));
+               boolean UslAmax=(FmaxD<=Double.parseDouble(borders.get("GroupA_Fmax_max").toString()) & FmaxD>Double.parseDouble(borders.get("GroupA_Fmax_min").toString()));
+               boolean UslBmin=(FminD>Double.parseDouble(borders.get("GroupB_Fmin_min").toString()) & FminD<Double.parseDouble(borders.get("GroupA_Fmin_max").toString()));
+               boolean UslBmax=(FmaxD<Double.parseDouble(borders.get("GroupB_Fmax_max").toString()) & FmaxD>Double.parseDouble(borders.get("GroupA_Fmax_min").toString()));
             if (UslAmax || UslAmin){
                 result="А";
             }
