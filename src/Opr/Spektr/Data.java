@@ -568,7 +568,7 @@ public class Data extends measurej2.Utils.getData{
        Iterator it = temp.iterator();
        while (it.hasNext()){
            HashMap data =(HashMap)it.next();
-           float nom_d=getNominalValue(data.get("Nominal").toString());
+           double nom_d=getNominalValue(data.get("Nominal").toString());
            if (Type!=null){
                if (Freq==null){
                     if (freq.contains(nom_d)){
@@ -579,7 +579,7 @@ public class Data extends measurej2.Utils.getData{
                     }
                }
                else {
-                   float frq=Float.parseFloat(Freq);
+                   double frq=Double.parseDouble(Freq);
                    if (frq==nom_d){
                         if (Integer.parseInt(data.get("Count").toString())>0){
                             result.add(getMskListStr(data));  
@@ -605,9 +605,9 @@ public class Data extends measurej2.Utils.getData{
      * @param Nominal Строка с БД содержащая номинальное значение частоты резонатора
      * @return Возвращает числовое значение номинальной частоты в кГц
      */
-    private float getNominalValue(String Nominal){
-        float result;
-        result=Float.parseFloat(Nominal);
+    private double getNominalValue(String Nominal){
+        double result;
+        result=Double.parseDouble(Nominal);
         result=Math.round(result*1000);
         result=result/1000; 
         return result;
@@ -633,7 +633,7 @@ public class Data extends measurej2.Utils.getData{
     /**
      Увеличивает счетчики значений МСК, Номиналов и резонаторов на 1.
      */
-    private void plusListCount(String Count, float Nom){
+    private void plusListCount(String Count, double Nom){
         MskCount=MskCount+1;
                 ResCount=ResCount+Integer.parseInt(Count);
                 if (!NomList.contains(String.valueOf(Nom))){
@@ -647,11 +647,11 @@ public class Data extends measurej2.Utils.getData{
      * @return Возвращает массив с числовыми значениями частот резонаторов.
      */
     private static ArrayList getFiltrFreq(ArrayList data){
-        ArrayList result = new <Float>ArrayList();
+        ArrayList result = new <Double>ArrayList();
         Iterator it=data.iterator();
         while (it.hasNext()){
             HashMap temp=(HashMap)it.next();
-            result.add(Float.valueOf(temp.get("Freq").toString()));
+            result.add(Double.valueOf(temp.get("Freq").toString()));
         }
         return result;
     }
