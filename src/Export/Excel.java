@@ -336,7 +336,26 @@ public class Excel {
               HashMap Block1 =(HashMap)Block.get("Blok1");
               if (Block1!=null){
                  DataRow.getCell(i*7+2).setCellValue(Block1.get("N").toString());
-                 DataRow1.getCell(i*5+2).setCellValue(Block1.get("MSK").toString());
+                 String Msk;
+                 if (Block1.containsKey("Note")){
+                     if (Block1.get("Note")!=null){
+                        Msk= Block1.get("MSK").toString() +"  ("+ Block1.get("Note").toString()+")";
+                     }
+                     else {
+                        Msk= Block1.get("MSK").toString(); 
+                     }
+                 }
+                 else {
+                     MSK.PSI.Data dat = new MSK.PSI.Data();
+                     String note = dat.getMskNote(Block1.get("MSK").toString());
+                     if (note==null){
+                        Msk= Block1.get("MSK").toString();
+                     }
+                     else {
+                       Msk= Block1.get("MSK").toString() +"  ("+ note+")";  
+                     }
+                 }
+                 DataRow1.getCell(i*5+2).setCellValue(Msk);
                  if (Block1.get("Cn")!=null){
                    DataRow.getCell(i*7+3).setCellValue(Block1.get("Cn").toString());  
                  }
@@ -344,7 +363,26 @@ public class Excel {
               HashMap Block2 =(HashMap)Block.get("Blok2");
               if (Block2!=null){
                  DataRow.getCell(i*7+5).setCellValue(Block2.get("N").toString());
-                 DataRow1.getCell(i*5+4).setCellValue(Block2.get("MSK").toString());
+                 String Msk;
+                 if (Block2.containsKey("Note")){
+                     if (Block2.get("Note")!=null){
+                        Msk= Block2.get("MSK").toString() +"  ("+ Block2.get("Note").toString()+")";
+                     }
+                     else {
+                        Msk= Block2.get("MSK").toString(); 
+                     }
+                 }
+                 else {
+                     MSK.PSI.Data dat = new MSK.PSI.Data();
+                     String note = dat.getMskNote(Block2.get("MSK").toString());
+                     if (note==null){
+                        Msk= Block2.get("MSK").toString();
+                     }
+                     else {
+                       Msk= Block2.get("MSK").toString() +"  ("+ note+")";  
+                     }
+                 }
+                 DataRow1.getCell(i*5+4).setCellValue(Msk);
                  if (Block2.get("Cn")!=null){
                    DataRow.getCell(i*7+6).setCellValue(Block2.get("Cn").toString());  
                  }

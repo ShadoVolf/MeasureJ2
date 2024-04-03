@@ -11,6 +11,7 @@ import Opr.Spektr.Komplekt;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JTable;
+import javax.swing.table.TableColumn;
 import measurej2.Utils.Utility;
 
 /**
@@ -38,9 +39,10 @@ public class KomplektFrame extends javax.swing.JFrame {
         TableType="Cn";
         KomplektData=data;
         Main=main;
+       
         UpdateTable(TableType);
        
-        
+       
     }
     private void UpdateTable(String type){
         for (int i=0;i<Tables.length;i++){
@@ -150,7 +152,7 @@ public class KomplektFrame extends javax.swing.JFrame {
                 .addComponent(printButton, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(ExcelButton, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 580, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(switch_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButton4)
@@ -187,21 +189,17 @@ public class KomplektFrame extends javax.swing.JFrame {
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 497, Short.MAX_VALUE)
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel5Layout.createSequentialGroup()
                         .addGap(220, 220, 220)
                         .addComponent(jLabel1))
                     .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGap(205, 205, 205)
-                        .addComponent(jLabel3))
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(35, Short.MAX_VALUE))
+                        .addGap(218, 218, 218)
+                        .addComponent(jLabel3)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jScrollPane4)
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -236,20 +234,19 @@ public class KomplektFrame extends javax.swing.JFrame {
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(0, 16, Short.MAX_VALUE)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(200, 200, 200)
-                        .addComponent(jLabel2))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(199, 199, 199)
-                        .addComponent(jLabel4))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 506, Short.MAX_VALUE)
+                            .addComponent(jScrollPane1))
+                        .addContainerGap())
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addGap(240, 240, 240))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                        .addComponent(jLabel4)
+                        .addGap(236, 236, 236))))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -258,9 +255,9 @@ public class KomplektFrame extends javax.swing.JFrame {
                 .addComponent(jLabel2)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 205, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(12, 12, 12)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 205, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(41, Short.MAX_VALUE))
         );
@@ -271,11 +268,11 @@ public class KomplektFrame extends javax.swing.JFrame {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, 976, Short.MAX_VALUE))
+                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, 1045, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(26, 26, 26)
-                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -343,6 +340,46 @@ public class KomplektFrame extends javax.swing.JFrame {
         if (TableType.equals("Cn")){
             TableType="MSK";
             UpdateTable(TableType);
+            TableColumn column0 = BR1.getColumnModel().getColumn(0);
+            column0.setPreferredWidth(40); // Ширина первого столбца
+            column0 = BR2.getColumnModel().getColumn(0);
+            column0.setPreferredWidth(40); // Ширина первого столбца
+            column0 = BR3.getColumnModel().getColumn(0);
+            column0.setPreferredWidth(40); // Ширина первого столбца
+            column0 = BR4.getColumnModel().getColumn(0);
+            column0.setPreferredWidth(40); // Ширина первого столбца
+            TableColumn column1 = BR1.getColumnModel().getColumn(1);
+            column1.setPreferredWidth(40); // Ширина первого столбца
+            column1 = BR2.getColumnModel().getColumn(1);
+            column1.setPreferredWidth(40); // Ширина первого столбца
+            column1 = BR3.getColumnModel().getColumn(1);
+            column1.setPreferredWidth(40); // Ширина первого столбца
+            column1 = BR4.getColumnModel().getColumn(1);
+            column1.setPreferredWidth(40); // Ширина первого столбца
+              TableColumn column4 = BR1.getColumnModel().getColumn(4);
+            column4.setPreferredWidth(40); // Ширина первого столбца
+            column4 = BR2.getColumnModel().getColumn(4);
+            column4.setPreferredWidth(40); // Ширина первого столбца
+            column4 = BR3.getColumnModel().getColumn(4);
+            column4.setPreferredWidth(40); // Ширина первого столбца
+            column4 = BR4.getColumnModel().getColumn(4);
+            column4.setPreferredWidth(40); // Ширина первого столбца
+            TableColumn column3 = BR1.getColumnModel().getColumn(3);
+            column3.setPreferredWidth(100); // Ширина первого столбца
+            column3 = BR2.getColumnModel().getColumn(3);
+            column3.setPreferredWidth(100); // Ширина первого столбца
+            column3 = BR3.getColumnModel().getColumn(3);
+            column3.setPreferredWidth(100); // Ширина первого столбца
+            column3 = BR4.getColumnModel().getColumn(3);
+            column3.setPreferredWidth(100); // Ширина первого столбца
+            TableColumn column6 = BR1.getColumnModel().getColumn(6);
+            column6.setPreferredWidth(100); // Ширина первого столбца
+            column6 = BR2.getColumnModel().getColumn(6);
+            column6.setPreferredWidth(100); // Ширина первого столбца
+            column6 = BR3.getColumnModel().getColumn(6);
+            column6.setPreferredWidth(100); // Ширина первого столбца
+            column6 = BR4.getColumnModel().getColumn(6);
+            column6.setPreferredWidth(100); // Ширина первого столбца
         }
         else if(TableType.equals("MSK")){
            TableType="Cn";

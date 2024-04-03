@@ -909,7 +909,7 @@ public void SaveKomplekt_(){
 
     private void WorkButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_WorkButtonActionPerformed
          AppendLogText("Запущен подбор блоков для комплекта...");
-       
+        WorkButton1.setVisible(false);
        int NomCount=Integer.parseInt(NomCount_edt.getText());
        if (KomplektData.getNominalCount()>=NomCount){  // Проверяем количество доступных номиналов
            String temp=String.valueOf(KomplektData.getNominalCount()-Integer.parseInt(NomCount_edt.getText()));
@@ -970,6 +970,8 @@ public void SaveKomplekt_(){
                 String Msk=dat.getMskfromMarker(res.get("N").toString());  // Получаем реальный номер МСК
                 AppendLogText("1: "+res.get("N").toString()+"  МСК "+Msk);
                 res.put("MSK", Msk);                                        //Заменяем номер МСК в данных
+                String MskNote = dat.getMskNote(Msk);
+                res.put("Note", MskNote);
               }
               else {
                  AppendLogText("1: -------  МСК --------"); 
@@ -979,7 +981,9 @@ public void SaveKomplekt_(){
                 if (!res.isEmpty()){
                     String Msk=dat.getMskfromMarker(res.get("N").toString()); // Получаем реальный номер МСК
                    AppendLogText("2: "+res.get("N").toString()+"  МСК "+Msk); 
-                   res.put("MSK", Msk);                                        //Заменяем номер МСК в данных
+                   res.put("MSK", Msk);    //Заменяем номер МСК в данных
+                   String MskNote = dat.getMskNote(Msk);
+                    res.put("Note", MskNote);
                 }
                 else {
                    AppendLogText("2: -------  МСК --------");  

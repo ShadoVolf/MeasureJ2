@@ -569,6 +569,9 @@ public class Komplekt {
             result=(HashMap)temp.get(0);
             result.put("Cn", Cn);  // Доьбавляем данные по нагрузочной емкости
             result.put("MSK", MSK);     // Заменяем номер мск на реальный
+            MSK.PSI.Data dat = new MSK.PSI.Data();
+            String Note = dat.getMskNote(MSK);
+            result.put("Note", Note);     // Заменяем номер мск на реальный
             String[] group=Data.getBlockGroup(result); // Определяем группы по частоте и ТЧХ
             result.put("GroupF", group[0]); // Добавляем группы по частоте
             result.put("GroupTCH", group[1]); // добавляем группу по ТЧХ

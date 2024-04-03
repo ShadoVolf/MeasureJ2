@@ -90,6 +90,32 @@ public class Data extends measurej2.Utils.getData{
            } 
         return result;
     }
+    /**
+     * Возвращает поле примечаний для задданой мск используя таблицу на сервере mysql
+     * @param msk
+     * @return 
+     */
+    public String getMskNote(String msk){
+        String result = null;
+        GetData t = new GetData("msk_rk",MySqlHost);
+        HashMap usl = new HashMap();
+        usl.put("Sort", "0");
+        usl.put("мскРеал", msk);
+        Vector Fields = new Vector();
+        Fields.add("Note");
+        HashMap temp =  t.getRow(usl, Fields);
+        if (temp!=null){
+            if (temp.containsKey("Note")){
+                if (temp.get("Note")!=null){
+                    result = temp.get("Note").toString();
+                }
+                else {
+                    result = null;
+                }
+            }
+        }
+        return result;
+    }
 
      /**
      *

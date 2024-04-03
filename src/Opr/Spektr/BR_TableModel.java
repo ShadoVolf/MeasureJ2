@@ -63,7 +63,18 @@ private String getBlok(HashMap data, String type){
        String result;
        HashMap Blok=(HashMap)data.get(type);
                 if (Blok!=null){
-                    result=Blok.get("MSK").toString();
+                    if (Blok.containsKey("Note")){
+                        if (Blok.get("Note")!=null){
+                          result=Blok.get("MSK").toString()+"("+Blok.get("Note").toString()+")";  
+                        }
+                        else {
+                           result=Blok.get("MSK").toString(); 
+                        }
+                    }
+                    else {
+                       result=Blok.get("MSK").toString(); 
+                    }
+                    
                 }
                 else {
                     result="--------";
