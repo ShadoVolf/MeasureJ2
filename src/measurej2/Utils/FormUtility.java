@@ -7,6 +7,7 @@ package measurej2.Utils;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.DefaultListModel;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JList;
@@ -29,6 +30,18 @@ public class FormUtility {
             Box.addItem(t.toString());
         }
     }
+      /**
+       * Заполняет Jlist значениями из arraylist
+       * @param Box
+       * @param list 
+       */
+     public static void setList(JList Box, List list){
+        DefaultListModel<String> listModel = new DefaultListModel<>(); 
+        for (Object t:list){
+            listModel.addElement(t.toString());
+        }
+        Box.setModel(listModel);
+    }  
       /**
        * Устанавливает темную тему для указанной формы
        * @param frm 

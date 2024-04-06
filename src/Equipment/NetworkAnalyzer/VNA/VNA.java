@@ -46,7 +46,7 @@ public VNA(String vna_type){
             LibraryLoader.loadJacobLibrary();
             
             compProgramID = new ActiveXComponent(VNA_Type);
-            System.out.println("The Library been loaded, and an activeX component been created");
+            
 
         } catch (FileNotFoundException ex) {
             
