@@ -186,7 +186,7 @@ public class Data extends measurej2.Utils.getData{
      * @param Nominal - Номинальная частота комплектовки
      * @return Возвращает список из двух резонаторов для комплектовки блока одной заданной частоты
      */
-    public ArrayList getJoinBloks(String Type, String Nominal){
+     public ArrayList getJoinBloks(String Type, String Nominal){
        ArrayList result= new ArrayList();
        HashMap res1,res2;
        ArrayList msk=getMskForNominal(Nominal,Type);  // Получаем список мск для данного номинала.
@@ -214,7 +214,13 @@ public class Data extends measurej2.Utils.getData{
            if (!Grouop1_list.isEmpty() & !Grouop2_list.isEmpty()){ // Проверяем наличие резонаторов в группах отбора
                res1=getBlokMinR(Grouop1_list, false); // Получаем максимальный по сопротивлению резонатор
                Grouop2_list=getBloksWithDeltaF(Grouop2_list,res1); //отбираем резонаторы с разницей частот меньше 250
-               res2=getBlokMaxR(Grouop2_list,!isR(res1),res1.get("N").toString()); // получаем минимальнй по сопротивлению резонатор
+               if (pr_group.getBegin()[0].equals("IV")){
+                 res2=getBlokMinF(Grouop2_list,!isR(res1),res1.get("N").toString()); // получаем минимальнй по точности настройки резонатор  
+               }
+               else {
+                     res2=getBlokMaxR(Grouop2_list,!isR(res1),res1.get("N").toString()); // получаем минимальнй по сопротивлению резонатор
+               }
+               
                if (!res2.isEmpty()){
                    result.add(res1);
                    result.add(res2);
@@ -326,6 +332,45 @@ public class Data extends measurej2.Utils.getData{
        
        return result;
    }
+   /**
+    * Вовращает блок с минимальной частото из группы
+    * @param Data
+    * @param Border
+    * @param Res1Number
+    * @return 
+    */
+    private HashMap getBlokMinF(ArrayList Data,boolean Border, String Res1Number){
+       HashMap result= new HashMap();
+       Iterator it= Data.iterator();
+       if (!Data.isEmpty()){
+        HashMap first = (HashMap)Data.get(0);
+        
+         double min=Math.abs(Double.parseDouble(first.get("Filtr_Freq").toString()));
+         double F;
+         double R;
+         while (it.hasNext()){
+               HashMap temp=(HashMap)it.next();
+               String ResN=temp.get("N").toString();
+            if (!ResN.equals(Res1Number)){
+                    F=Math.abs(Double.parseDouble(temp.get("Filtr_Freq").toString()));
+                    R= Double.parseDouble(temp.get("R").toString());
+                        if (F<=min){
+                              min=F;
+                             if (Border){  
+                                     if (R<130){
+                                            result=temp;
+                                    }  
+                              }
+                              else{
+                                  result=temp;  
+                                 }
+                        }
+          }     
+         }
+       }
+       return result;
+   }
+   
    /**
     * 
     * @param Data - Список резонаторов
@@ -493,10 +538,12 @@ public class Data extends measurej2.Utils.getData{
            boolean test=false;
               while (it1.hasNext()){
                  HashMap datapsi= (HashMap)it1.next(); 
-                 if (datapsi.get("Fmax")!=null & datapsi.get("Fmin")!=null){
+                 if (datapsi.get("Fmax")!=null & datapsi.get("Fmin")!=null & datapsi.get("R")!=null){
                      if (Double.parseDouble(datapsi.get("Fmax").toString())!=0 || Double.parseDouble(datapsi.get("Fmin").toString())!=0){
-                      test=true; 
-                      break;
+                         if (Double.parseDouble(datapsi.get("R").toString())>0){
+                            test=true; 
+                             break;
+                         }   
                      }
                  }  
                  else {

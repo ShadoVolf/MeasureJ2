@@ -7,7 +7,11 @@ package Opr.Measure.Parameters.Forms;
 
 import Equipment.NetworkAnalyzer.Constants;
 import Equipment.NetworkAnalyzer.VNA.VNA;
+import Equipment.NetworkAnalyzer.VNA.VNA_Socket;
 import Equipment.NetworkAnalyzer.VNA_Options;
+import Opr.Measure.Parameters.FiltrPH;
+import Opr.Measure.Parameters.Freq;
+import Opr.Measure.Parameters.Spc_Scan_Options;
 import Opr.Select.Form.SelectFrame;
 import java.awt.Image;
 import java.io.IOException;
@@ -439,6 +443,7 @@ public class MeasureFrame extends javax.swing.JFrame {
            vna.hide();
            addLog("Анализатор цепей скрыт");
            show_vna.setEnabled(true);
+           Start_Measure.setEnabled(true);
            vna_start=true;
            }
            else {
@@ -485,7 +490,13 @@ public class MeasureFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton13ActionPerformed
 
     private void Start_MeasureActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Start_MeasureActionPerformed
-       Start_Measure.setEnabled(false);
+       String ID =  vna.getID();
+       addLog(ID);
+       VNA_Socket vna_s =  new VNA_Socket();
+       addLog(vna_s.getType());
+       Spc_Scan_Options Options_Scan =  new Spc_Scan_Options(new Freq(10000000),new Freq(2000),201, new FiltrPH(100));
+       vna_s.setScan(Options_Scan);
+        Start_Measure.setEnabled(false);
     }//GEN-LAST:event_Start_MeasureActionPerformed
 
     private void show_vnaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_show_vnaActionPerformed

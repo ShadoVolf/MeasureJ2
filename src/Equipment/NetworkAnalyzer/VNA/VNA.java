@@ -60,6 +60,11 @@ public VNA(String vna_type){
             }
         } 
   }
+  
+  public String getID(){
+      return compProgramID.getPropertyAsString("Name");
+      
+  }
 
     @Override
     public void measure() {
