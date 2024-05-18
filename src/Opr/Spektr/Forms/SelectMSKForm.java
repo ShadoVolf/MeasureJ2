@@ -63,7 +63,7 @@ private ArrayList NomList;
      */
     public void UpdateMSKList(String Type, String freq){
       Data d = new Data();
-      ArrayList data= d.LoadMSKList(Type,freq);
+      ArrayList data= d.LoadMSKList(Type,freq,ShowBlank.isSelected());
       HashMap Count=d.getCount();
       NomList=d.getNominalList();
       dlm= new DefaultListModel();
@@ -238,6 +238,7 @@ private ArrayList NomList;
         SearchLeft = new javax.swing.JButton();
         SearchRight = new javax.swing.JButton();
         WorkButton1 = new javax.swing.JButton();
+        ShowBlank = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -517,6 +518,8 @@ private ArrayList NomList;
             }
         });
 
+        ShowBlank.setToolTipText("Отображать пустые МСК");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -529,10 +532,15 @@ private ArrayList NomList;
                             .addComponent(jLabel1)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(142, 142, 142)
-                                .addComponent(jLabel13)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(Komplekt_edt, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addGap(142, 142, 142)
+                                        .addComponent(jLabel13)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(Komplekt_edt, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(ShowBlank)))))
                         .addGap(29, 29, 29)
                         .addComponent(jLabel4)
                         .addGap(0, 0, Short.MAX_VALUE))
@@ -634,7 +642,9 @@ private ArrayList NomList;
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel2)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel2)
+                            .addComponent(ShowBlank))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -1043,6 +1053,7 @@ public void SaveKomplekt_(){
     private javax.swing.JButton SearchLeft;
     private javax.swing.JButton SearchRight;
     private javax.swing.JTextField Search_EDT;
+    private javax.swing.JCheckBox ShowBlank;
     private javax.swing.JButton WorkButton;
     private javax.swing.JButton WorkButton1;
     private javax.swing.JButton closeButton;

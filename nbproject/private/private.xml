@@ -26,13 +26,14 @@
         </group>
         <group>
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Equipment/NetworkAnalyzer/VNA/VNA.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/MSK/PSI/PSI_Numbers.java</file>
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Equipment/NetworkAnalyzer/VNA/VNA_Socket.java</file>
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Spc_Scan_Options.java</file>
-            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Freq.java</file>
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Spektr/Komplekt.java</file>
-            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/FiltrPH.java</file>
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Forms/MeasureFrame.java</file>
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Forms/Callibration_Main_Frame.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Spektr/Data.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Spektr/Forms/SelectMSKForm.java</file>
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/measurej2/Conection/ConnectToServers.java</file>
         </group>
     </open-files>

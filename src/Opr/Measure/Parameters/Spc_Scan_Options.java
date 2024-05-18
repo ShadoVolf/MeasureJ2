@@ -37,8 +37,8 @@ public class Spc_Scan_Options {
     data.put("Span", SpanFreq.getFreq_Str());
     data.put("Point", String.valueOf(N));
     data.put("Filtr", String.valueOf(filtr.getValue()));
-    //data.put("Delay", delay);
-    //data.put("Powe", power);
+    data.put("Delay", String.valueOf(delay/1000));
+    data.put("Power", String.valueOf(power));
     //data.put("Precision", precision);
     //data.put("Avg", avg);
     

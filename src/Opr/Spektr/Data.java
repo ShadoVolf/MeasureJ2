@@ -171,7 +171,7 @@ public class Data extends measurej2.Utils.getData{
      */
     private ArrayList getMskForNominal(String Nominal, String Type){
         ArrayList result= new <String>ArrayList();
-        ArrayList msklist=LoadMSKList(Type,Nominal);
+        ArrayList msklist=LoadMSKList(Type,Nominal, false);
         Iterator it=msklist.iterator();
         while(it.hasNext()){
             String[] temp=it.next().toString().split(" ");
@@ -579,7 +579,7 @@ public class Data extends measurej2.Utils.getData{
      */
 
    public ArrayList LoadMSKList(){
-       return LoadMSKList(null,null);
+       return LoadMSKList(null,null,false);
    }
    /**
     * Возвращает количество резонаторов для данного типа фильтра и номинала.
@@ -589,7 +589,7 @@ public class Data extends measurej2.Utils.getData{
     */
    public double getNominalCount(String Type, String Freq){
        double result = 0;
-      LoadMSKList(Type, Freq);
+      LoadMSKList(Type, Freq,false);
        result =  ResCount;
        return result;
    }
@@ -599,7 +599,7 @@ public class Data extends measurej2.Utils.getData{
      * @param Freq Номинальная частота резонатора 
      * @return
      */
-    public ArrayList LoadMSKList(String Type, String Freq){
+    public ArrayList LoadMSKList(String Type, String Freq, boolean Blank){
        MskCount=0;
        ResCount=0;
        NomCount=0;
@@ -619,7 +619,7 @@ public class Data extends measurej2.Utils.getData{
            if (Type!=null){
                if (Freq==null){
                     if (freq.contains(nom_d)){
-                        if (Integer.parseInt(data.get("Count").toString())>0){
+                        if (Integer.parseInt(data.get("Count").toString())>0 || Blank){
                             result.add(getMskListStr(data));
                             plusListCount(data.get("Count").toString(),nom_d);
                         }
@@ -628,7 +628,7 @@ public class Data extends measurej2.Utils.getData{
                else {
                    double frq=Double.parseDouble(Freq);
                    if (frq==nom_d){
-                        if (Integer.parseInt(data.get("Count").toString())>0){
+                        if (Integer.parseInt(data.get("Count").toString())>0 || Blank){
                             result.add(getMskListStr(data));  
                              plusListCount(data.get("Count").toString(),nom_d);
                         }
@@ -636,7 +636,7 @@ public class Data extends measurej2.Utils.getData{
                }
            }
            else {
-                if (Integer.parseInt(data.get("Count").toString())>0){
+                if (Integer.parseInt(data.get("Count").toString())>0 || Blank){
                     result.add(getMskListStr(data));
                      plusListCount(data.get("Count").toString(),nom_d);
                 }  

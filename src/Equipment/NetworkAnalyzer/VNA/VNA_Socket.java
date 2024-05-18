@@ -80,6 +80,7 @@ public class VNA_Socket {
             out.print("SENS:FREQ:STOP "+data.getValue("End")+ "\n");
             out.print("SENS:SWE:POIN "+data.getValue("Point")+ "\n");
             out.print("SENS:BWID "+data.getValue("Filtr")+ "\n");
+            out.print("SENS:SWE:POIN:TIME "+data.getValue("Delay")+ "\n");
             //out.print("SOUR:POW"+data.getValue("Filtr")+ "\n");
             
             out.flush();
