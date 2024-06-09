@@ -18,6 +18,8 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Vector;
 import java.util.regex.Pattern;
@@ -215,15 +217,50 @@ public class Utility {
              mes.setLocationRelativeTo(null);
              mes.setVisible(true); 
       }
+      /**
+       * Разделяет строку на набор строк с разделителем пробел
+       * @param Data
+       * @return 
+       */
       public static ArrayList getListFromString(String Data){
+          return getListFromString(Data," ");
+      }
+     /**
+      * Разделяет строку на набор строк
+      * @param Data строка
+      * @param Pat ArrayList
+      * @return 
+      */ 
+      public static ArrayList getListFromString(String Data, String Pat){
           ArrayList result;
           Pattern pattern;
-          pattern=Pattern.compile(" ");
+          pattern=Pattern.compile(Pat);
           String[] temp = pattern.split(Data);
           result=new ArrayList(Arrays.asList(temp));
           return result;
       }
-      
+     /**
+      * разделяет ArrayList на два содрежащие четные и нечетные индексы основного
+      * @param data - основной массив
+      * @param list_names - имена новых листов
+      * @return  - возвращает HashMap с ArrayList
+      */ 
+      public static LinkedHashMap divArrayList(ArrayList data, String[] list_names){
+          LinkedHashMap result =  new LinkedHashMap();
+          List evenIndexList = new ArrayList<>();
+        // Создание ArrayList для четных индексов
+        for (int i = 0; i < data.size(); i += 2) {
+            evenIndexList.add(data.get(i));
+        }
+        // Создание ArrayList для нечетных индексов
+        List oddIndexList = new ArrayList<>();
+        for (int i = 1; i < data.size(); i += 2) {
+            oddIndexList.add(data.get(i));
+        }
+          result.put(list_names[0], evenIndexList);
+          result.put(list_names[1], oddIndexList);
+          return result;
+      }
     /**
      * Преобразует Double в строку убирая оконечные нули
      * @param t - Число

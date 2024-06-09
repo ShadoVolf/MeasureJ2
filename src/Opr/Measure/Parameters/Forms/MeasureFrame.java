@@ -11,6 +11,7 @@ import Equipment.NetworkAnalyzer.VNA.VNA_Socket;
 import Equipment.NetworkAnalyzer.VNA_Options;
 import Opr.Measure.Parameters.FiltrPH;
 import Opr.Measure.Parameters.Freq;
+import Opr.Measure.Parameters.Power_adapter;
 import Opr.Measure.Parameters.Spc_Scan_Options;
 import Opr.Select.Form.SelectFrame;
 import java.awt.Image;
@@ -494,9 +495,11 @@ public class MeasureFrame extends javax.swing.JFrame {
        addLog(ID);
        VNA_Socket vna_s =  new VNA_Socket();
        addLog(vna_s.getType());
-       Spc_Scan_Options Options_Scan =  new Spc_Scan_Options(new Freq(10000000),new Freq(2000),201, new FiltrPH(100));
-       vna_s.setScan(Options_Scan);
-        Start_Measure.setEnabled(false);
+       Spc_Scan_Options Options_Scan =  new Spc_Scan_Options(new Freq(10000000),new Freq(2000),201, new FiltrPH(10), new Power_adapter("-10"));
+       //vna_s.Callibrate(Options_Scan,"C:\\TRVNA\\State","Test1.cal");
+       //vna_s.Measure(Spc_Scan_Options.getParameters(), Options_Scan);
+       vna_s.LoadCallibration("C:\\TRVNA\\State\\Test1.cal");
+       // Start_Measure.setEnabled(false);
     }//GEN-LAST:event_Start_MeasureActionPerformed
 
     private void show_vnaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_show_vnaActionPerformed
