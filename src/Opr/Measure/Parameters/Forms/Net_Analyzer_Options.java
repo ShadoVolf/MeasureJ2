@@ -34,8 +34,7 @@ private HashMap Options;
       FormUtility.setCombo(PRC_TYPE,vnaoptions.Get_VNA_PRC_Types());
       FormUtility.setCombo(Call_Types,vnaoptions.Get_VNA_Call_Types());
       vnatypes=vnaoptions.getVNATypes();
-      VNA_Options op = new VNA_Options();
-      Options=op.ReadOptions();
+      Options=vnaoptions.ReadOptions();
       if (Options==null){
         Options= new HashMap();  
       }
@@ -490,6 +489,8 @@ private HashMap Options;
 
     private void Save_OPTIONSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Save_OPTIONSActionPerformed
         //String Path=DiskUtils.CurrentDirectory.Get();
+        VNA_Options vnaoptions= new VNA_Options();
+        Options = vnaoptions.ReadOptions();
         Options.put("VNA_Code", VNA_CODE_Edt.getText());
         Options.put("VNA_Type", VNA_Type.getSelectedItem().toString());
         Options.put("VNA_Path", Path_VNA_Edt.getText());

@@ -11,13 +11,13 @@ import java.util.HashMap;
  * @author dima
  */
 public class Spc_Scan_Options {
-   private final Freq StartFreq;
-   private final Freq EndFreq;
-   private final Freq CenterFreq;
-   private final Freq SpanFreq;
+   private  Freq StartFreq;
+   private  Freq EndFreq;
+   private  Freq CenterFreq;
+   private  Freq SpanFreq;
    private final Freq Precision;
-   private final int N;
-   private final FiltrPH filtr;
+   private  int N;
+   private FiltrPH filtr;
    private double delay;
    private Power_adapter  power;
    private boolean  smooth;
@@ -44,7 +44,53 @@ public class Spc_Scan_Options {
     data = new HashMap();    
     addToMap();
    }
-   
+   /**
+    * Универсальный конструктор где все парметры переадаютяс в HashMap
+    * @param Data 
+    */
+     public Spc_Scan_Options(HashMap Data){
+        CenterFreq = new Freq();
+        SpanFreq = new Freq();
+        StartFreq = new Freq();
+        EndFreq = new Freq();
+     if (Data.containsKey("Center")){ // Если есть ключ 
+         CenterFreq = new Freq(Data.get("Center").toString(), "Гц"); //задаем центральную частоту
+     }
+     if (Data.containsKey("Span")){ // Если есть ключ 
+         SpanFreq = new Freq(Data.get("Span").toString(), "Гц"); //задаем полосу
+     }
+     if (Data.containsKey("Center") & Data.containsKey("Span")){ // Если заданы центр и полоса расчитываем начальную и конечную частоту
+        StartFreq = new Freq(CenterFreq.getFreq()-SpanFreq.getFreq()/2);
+        EndFreq = new Freq(CenterFreq.getFreq()+SpanFreq.getFreq()/2); 
+     }
+     if (Data.containsKey("Start")){ //Проверяем наличие начальной частоты
+         StartFreq = new Freq(Data.get("Start").toString(), "Гц");
+     }
+     if (Data.containsKey("End")){ //Проверяем наличие конечной частоты
+         EndFreq = new Freq(Data.get("End").toString(), "Гц");
+     }
+     if (Data.containsKey("Start") & Data.containsKey("End")){ // Если заданы начальная и конечная частота то расчитываем центральную частоту и полосу
+        SpanFreq = new Freq(EndFreq.getFreq()-StartFreq.getFreq()); //задаем полосу
+        CenterFreq = new Freq(StartFreq.getFreq()+SpanFreq.getFreq()/2); // Считатем центр
+     }
+     if (Data.containsKey("Point")){ //Задаем число точек
+         N =  Integer.parseInt(Data.get("Point").toString());
+     }  
+     if (Data.containsKey("Filtr")){ // задаем фильтр промежутоончой частоты Гц
+         filtr = new FiltrPH(Data.get("Filtr").toString());
+     }
+     if (Data.containsKey("Power")){ // задаем мощность в дбм
+         power = new Power_adapter(Data.get("Power").toString());
+     }
+     if (Data.containsKey("Delay")){ // задаем время измрения на точке в мс.
+         delay  = Double.parseDouble(Data.get("Delay").toString());
+     }
+    double Pr =(SpanFreq.getFreq()/N)/CenterFreq.getFreq("МГц");
+    Precision = new Freq(Pr, "10E-6");
+    data = new HashMap();    // формуруем в выходной массив
+    addToMap();
+   }
+     
     public Spc_Scan_Options(Freq center, Freq Span, Freq precision, FiltrPH F_PH, Power_adapter Power){
     CenterFreq = center;
     SpanFreq =  Span;

@@ -4,14 +4,30 @@
  */
 package Opr.Measure.Parameters.Forms;
 
+import Equipment.NetworkAnalyzer.VNA_Calibration;
+import Equipment.NetworkAnalyzer.VNA_Options;
+import Opr.Measure.Parameters.FiltrPH;
+import Opr.Measure.Parameters.Freq;
+import java.awt.Image;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.io.IOException;
+import java.util.HashMap;
+import javax.imageio.ImageIO;
+import measurej2.MeasureJ2;
+import measurej2.Utils.Forms.warningMesFrame;
+
 /**
  *
  * @author dima
  */
 
 
-public class Callibration_Make_Frame extends javax.swing.JFrame {
+public class Callibration_Make_Frame extends javax.swing.JFrame implements  
+                                                                           PropertyChangeListener {
 private final MeasureFrame main;
+private Callibration_Main_Frame Options_Load;
+private final HashMap Options;
     /**
      * Creates new form Callibration_Make_Frame
      * @param Main
@@ -19,6 +35,9 @@ private final MeasureFrame main;
     public Callibration_Make_Frame(MeasureFrame Main) {
         initComponents();
         main=Main;
+        VNA_Options op = new VNA_Options();
+       Options=op.ReadOptions(); //Считыввем файл конфигурации прибора
+        
     }
 
     /**
@@ -33,11 +52,11 @@ private final MeasureFrame main;
         jLabel6 = new javax.swing.JLabel();
         jToggleButton1 = new javax.swing.JToggleButton();
         jButton8 = new javax.swing.JButton();
-        jProgressBar1 = new javax.swing.JProgressBar();
+        Callibration_Progress = new javax.swing.JProgressBar();
         jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
+        Short_Call_State = new javax.swing.JLabel();
+        Load_Call_State = new javax.swing.JLabel();
+        Open_Call_State = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jToggleButton2 = new javax.swing.JToggleButton();
         jLabel7 = new javax.swing.JLabel();
@@ -68,23 +87,30 @@ private final MeasureFrame main;
             }
         });
 
+        Callibration_Progress.setName(""); // NOI18N
+
         jLabel1.setText("Тип калибровки");
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/Closed_Switch_50_Color.png"))); // NOI18N
-        jLabel2.setDisabledIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/Closed_Switch_50.png"))); // NOI18N
-        jLabel2.setEnabled(false);
+        Short_Call_State.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/Closed_Switch_50_Color.png"))); // NOI18N
+        Short_Call_State.setDisabledIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/Closed_Switch_50.png"))); // NOI18N
+        Short_Call_State.setEnabled(false);
 
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/Resistor_50_Color.png"))); // NOI18N
-        jLabel3.setDisabledIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/Resistor_50.png"))); // NOI18N
-        jLabel3.setEnabled(false);
+        Load_Call_State.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/Resistor_50_Color.png"))); // NOI18N
+        Load_Call_State.setDisabledIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/Resistor_50.png"))); // NOI18N
+        Load_Call_State.setEnabled(false);
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/Open_Switch_50_Color.png"))); // NOI18N
-        jLabel4.setDisabledIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/Open_Switch_50.png"))); // NOI18N
-        jLabel4.setEnabled(false);
+        Open_Call_State.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/Open_Switch_50_Color.png"))); // NOI18N
+        Open_Call_State.setDisabledIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/Open_Switch_50.png"))); // NOI18N
+        Open_Call_State.setEnabled(false);
 
         jLabel5.setText("Результаты");
 
         jToggleButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/icons8-options-60.png"))); // NOI18N
+        jToggleButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jToggleButton2ActionPerformed(evt);
+            }
+        });
 
         jLabel7.setText("Сопротивление, Ом");
 
@@ -121,7 +147,7 @@ private final MeasureFrame main;
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jProgressBar1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(Callibration_Progress, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(Start_Measure, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -139,11 +165,11 @@ private final MeasureFrame main;
                                 .addComponent(jLabel1)
                                 .addGroup(layout.createSequentialGroup()
                                     .addGap(2, 2, 2)
-                                    .addComponent(jLabel2)
+                                    .addComponent(Short_Call_State)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                    .addComponent(jLabel3)
+                                    .addComponent(Load_Call_State)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                    .addComponent(jLabel4))))
+                                    .addComponent(Open_Call_State))))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 194, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addGroup(layout.createSequentialGroup()
@@ -194,8 +220,8 @@ private final MeasureFrame main;
                             .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel3)
-                            .addComponent(jLabel4)
+                            .addComponent(Load_Call_State)
+                            .addComponent(Open_Call_State)
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                     .addComponent(jLabel9)
@@ -206,10 +232,10 @@ private final MeasureFrame main;
                                     .addComponent(jLabel14, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                 .addGap(8, 8, 8))))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel2)
+                        .addComponent(Short_Call_State)
                         .addGap(2, 2, 2)))
                 .addGap(18, 18, 18)
-                .addComponent(jProgressBar1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(Callibration_Progress, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jToggleButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
@@ -230,11 +256,64 @@ private final MeasureFrame main;
 
     private void Start_MeasureActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Start_MeasureActionPerformed
         Start_Measure.setEnabled(false);
+        if (Options.containsKey("Call_Step_Freq") & Options.containsKey("Call_End_Freq") 
+                & Options.containsKey("Call_Start_Freq") & Options.containsKey("Filtr_PH") 
+                & Options.containsKey("Call_Point")){
+             Short_Call_State.setEnabled(true); //Включаем индикацию калибровки
+             //Загружаем параметры калибровки 
+             Freq StartFreq = new Freq(Options.get("Call_Start_Freq").toString(),"Гц");
+             Freq EndFreq = new Freq(Options.get("Call_End_Freq").toString(),"Гц");
+             int Step = Integer.parseInt(Options.get("Call_Step_Freq").toString());
+             FiltrPH filtr = new FiltrPH(Options.get("Filtr_PH").toString());
+             int Point = Integer.parseInt(Options.get("Call_Point").toString());
+             VNA_Calibration cal = new VNA_Calibration(Step,StartFreq,EndFreq,filtr.getValue(),Point);
+             //Подготавливаем Прогресс бар
+             Callibration_Progress.setMinimum(0);
+             Callibration_Progress.setMaximum(cal.getStepNumber());
+             Callibration_Progress.setValue(0);
+             Callibration_Progress.setStringPainted(true);
+             //Запускаем калибровку   
+             cal.addPropertyChangeListener(this);
+             cal.execute(); 
+        }
+        else {
+            warningMesFrame mes =  new warningMesFrame();
+            mes.setText("Отсутсвуют настройки для проведения калибровки");
+            mes.setVisible(true);
+            Short_Call_State.setEnabled(false);
+            Load_Call_State.setEnabled(false);
+            Open_Call_State.setEnabled(false);
+        }  
     }//GEN-LAST:event_Start_MeasureActionPerformed
-
+  @Override
+    public void propertyChange(PropertyChangeEvent evt) {
+        if ("progress".equals(evt.getPropertyName())) {
+            int progress = (Integer) evt.getNewValue();
+            Callibration_Progress.setValue(progress);
+        }
+        else {
+          Callibration_Progress.setValue(0); 
+          
+        }
+    }
+    
     private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton13ActionPerformed
+
+    private void jToggleButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton2ActionPerformed
+         Options_Load= new Callibration_Main_Frame(this);
+                 
+       Image image;
+        try {
+            image = ImageIO.read(MeasureJ2.class.getResourceAsStream("Images/morion32.png"));
+             Options_Load.setIconImage(image);
+        } catch (IOException ex) {
+            
+        }
+       Options_Load.setLocationRelativeTo(null);
+       Options_Load.setVisible(true);
+    }//GEN-LAST:event_jToggleButton2ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -272,6 +351,10 @@ private final MeasureFrame main;
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JProgressBar Callibration_Progress;
+    private javax.swing.JLabel Load_Call_State;
+    private javax.swing.JLabel Open_Call_State;
+    private javax.swing.JLabel Short_Call_State;
     private javax.swing.JButton Start_Measure;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton13;
@@ -283,16 +366,14 @@ private final MeasureFrame main;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
-    private javax.swing.JProgressBar jProgressBar1;
     private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JToggleButton jToggleButton2;
     // End of variables declaration//GEN-END:variables
+
+  
 }

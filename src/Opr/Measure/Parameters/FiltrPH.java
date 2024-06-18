@@ -4,6 +4,7 @@
  */
 package Opr.Measure.Parameters;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -62,10 +63,23 @@ public class FiltrPH {
         return data;       
     }
     /**
+     * Возвращает список возможных значение фильтра ПЧ в виде строк
+     * @return 
+     */
+    public static ArrayList<String> GetFiltrStrList(){
+        ArrayList result = new <String>ArrayList();
+        for (String key: filtr.keySet()){
+            result.add(key);
+        }
+        
+        
+        return result;
+    }
+    /**
      * Возвращает значение фильтра в ивде строки
      * @return 
      */
-    public String getString(){
+    public  String getString(){
         String result=null;
         for (Map.Entry<String, Integer> entry : filtr.entrySet()) {
             if (entry.getValue() == data) {

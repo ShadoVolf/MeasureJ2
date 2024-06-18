@@ -4,8 +4,6 @@
  * and open the template in the editor.
  */
 package Equipment.NetworkAnalyzer.VNA;
-
-import Equipment.NetworkAnalyzer.Constants;
 import Equipment.NetworkAnalyzer.VNA_Interface;
 import com.jacob.activeX.ActiveXComponent;
 import com.jacob.com.LibraryLoader;

@@ -8,6 +8,7 @@ package Opr.Measure.Parameters.Forms;
 import Equipment.NetworkAnalyzer.Constants;
 import Equipment.NetworkAnalyzer.VNA.VNA;
 import Equipment.NetworkAnalyzer.VNA.VNA_Socket;
+import Equipment.NetworkAnalyzer.VNA_Calibration;
 import Equipment.NetworkAnalyzer.VNA_Options;
 import Opr.Measure.Parameters.FiltrPH;
 import Opr.Measure.Parameters.Freq;
@@ -495,11 +496,13 @@ public class MeasureFrame extends javax.swing.JFrame {
        addLog(ID);
        VNA_Socket vna_s =  new VNA_Socket();
        addLog(vna_s.getType());
-       Spc_Scan_Options Options_Scan =  new Spc_Scan_Options(new Freq(10000000),new Freq(2000),201, new FiltrPH(10), new Power_adapter("-10"));
+       //Spc_Scan_Options Options_Scan =  new Spc_Scan_Options(new Freq(10000000),new Freq(2000),201, new FiltrPH(10), new Power_adapter("-10"));
        //vna_s.Callibrate(Options_Scan,"C:\\TRVNA\\State","Test1.cal");
        //vna_s.Measure(Spc_Scan_Options.getParameters(), Options_Scan);
-       vna_s.LoadCallibration("C:\\TRVNA\\State\\Test1.cal");
+       //vna_s.LoadCallibration("C:\\TRVNA\\State\\Test1.cal");
        // Start_Measure.setEnabled(false);
+       //VNA_Calibration cal = new VNA_Calibration(10,new Freq(1000000),new Freq(120000000),100,500);
+       //cal.Callibration_Short();
     }//GEN-LAST:event_Start_MeasureActionPerformed
 
     private void show_vnaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_show_vnaActionPerformed

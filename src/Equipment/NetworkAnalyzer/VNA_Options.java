@@ -70,6 +70,22 @@ public class VNA_Options {
      return result;
     }
  /**
+  * Возвращает параметры калибрововчного набора по его серийному номеру.
+  * @param Serial
+  * @return 
+  */
+ public HashMap Get_Cal_PRC_Parameters(String Serial){
+     HashMap result =  new HashMap();
+     Read re = new Read("vna_call");
+     HashMap usl = new HashMap();
+     usl.put("SN", Serial);
+     ArrayList temp =  re.Read(usl, null, 0);
+     if (!temp.isEmpty()){
+         result = (HashMap)temp.get(0);
+     }
+     return result;
+ }
+ /**
   * Читает с диска файл с опициями VNA
   * @return 
   */

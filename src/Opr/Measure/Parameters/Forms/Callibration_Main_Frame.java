@@ -4,17 +4,66 @@
  */
 package Opr.Measure.Parameters.Forms;
 
+import Equipment.NetworkAnalyzer.VNA_Options;
+import Opr.Measure.Parameters.FiltrPH;
+import Opr.Measure.Parameters.Freq;
+import java.util.HashMap;
+import measurej2.Utils.XML_DATA;
+
 /**
  *
  * @author dima
  */
 public class Callibration_Main_Frame extends javax.swing.JFrame {
-
+private final Callibration_Make_Frame main;
+private final HashMap Options;
     /**
      * Creates new form Callibration_Main_Frame
+     * @param call
      */
-    public Callibration_Main_Frame() {
+    public Callibration_Main_Frame(Callibration_Make_Frame call) {
+        main=call;
         initComponents();
+        Filtr.removeAllItems();
+        for (String key: FiltrPH.GetFiltrStrList()){
+            Filtr.addItem(key);
+        }
+        Filtr.setSelectedIndex(0);
+       VNA_Options op = new VNA_Options();
+       Options=op.ReadOptions(); //Считыввем файл конфигурации прибора
+       if (Options.containsKey("PRC_Type")){ // Если есть тип четырехполюсника то добавляем его в вывод
+           PRC_Type.removeAllItems();
+           PRC_Type.addItem(Options.get("PRC_Type").toString());
+           PRC_Type.setSelectedIndex(0);
+       }
+       if (Options.containsKey("PRC_Serial")){ // Если есть тип четырехполюсника то добавляем его в вывод
+           PRC_Serial.setText(Options.get("PRC_Serial").toString());
+       }
+       if (Options.containsKey("Call_Serial")){ // Если есть тип четырехполюсника то добавляем его в вывод
+           Call_Serial.setText(Options.get("Call_Serial").toString());
+           HashMap Call_options = op.Get_Cal_PRC_Parameters(Options.get("Call_Serial").toString());
+           Short_Value.setText(Call_options.get("Rshortcurrent").toString());
+           Load_Value.setText(Call_options.get("Rloadcurrent").toString());
+       }
+       Start_Freq_Str.setSelectedItem("МГц");
+       End_Freq_Str.setSelectedItem("МГц");
+       if (Options.containsKey("Call_Start_Freq")){
+           Freq temp_freq = new Freq(Options.get("Call_Start_Freq").toString(),"Гц");
+           Start_Freq.setText(temp_freq.getFreq_Str("МГц"));
+       }
+      if (Options.containsKey("Call_End_Freq")){
+           Freq temp_freq = new Freq(Options.get("Call_End_Freq").toString(),"Гц");
+           End_Freq.setText(temp_freq.getFreq_Str("МГц"));
+       } 
+      if (Options.containsKey("Call_Step_Freq")){ 
+           Step_Freq.setText(Options.get("Call_Step_Freq").toString());
+       }
+      if (Options.containsKey("Call_Point")){ 
+           Point_str.setText(Options.get("Call_Point").toString());
+       }
+      if (Options.containsKey("Filtr_PH")){ 
+           Filtr.setSelectedItem(Options.get("Filtr_PH").toString());
+       }
     }
 
     /**
@@ -28,24 +77,31 @@ public class Callibration_Main_Frame extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        Short_Value = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        PRC_Type = new javax.swing.JComboBox<>();
         jLabel5 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
+        Load_Value = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
+        Start_Freq = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
+        End_Freq = new javax.swing.JTextField();
         jLabel9 = new javax.swing.JLabel();
-        jTextField5 = new javax.swing.JTextField();
+        Step_Freq = new javax.swing.JTextField();
         jLabel10 = new javax.swing.JLabel();
-        jTextField6 = new javax.swing.JTextField();
+        Point_str = new javax.swing.JTextField();
         jButton8 = new javax.swing.JButton();
         jButton13 = new javax.swing.JButton();
+        jLabel11 = new javax.swing.JLabel();
+        Call_Serial = new javax.swing.JTextField();
+        Filtr = new javax.swing.JComboBox<>();
+        jLabel12 = new javax.swing.JLabel();
+        PRC_Serial = new javax.swing.JTextField();
+        Start_Freq_Str = new javax.swing.JComboBox<>();
+        End_Freq_Str = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Настройки калибровки");
@@ -53,7 +109,8 @@ public class Callibration_Main_Frame extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
         jLabel1.setText("Настройки");
 
-        jTextField1.setText("jTextField1");
+        Short_Value.setEditable(false);
+        Short_Value.setFocusable(false);
 
         jLabel2.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
         jLabel2.setText("Параметры калибровочного комплекта");
@@ -62,30 +119,20 @@ public class Callibration_Main_Frame extends javax.swing.JFrame {
 
         jLabel4.setText("Тип четырехполюсника");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
         jLabel5.setText("Перемычка, Ом");
 
-        jTextField2.setText("jTextField2");
+        Load_Value.setEditable(false);
 
         jLabel6.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
-        jLabel6.setText("Параметры измерения");
+        jLabel6.setText("Параметры калибровки");
 
-        jLabel7.setText("Начальная частота, Мгц");
+        jLabel7.setText("Начальная частота");
 
-        jTextField3.setText("jTextField3");
+        jLabel8.setText("Конечная частота");
 
-        jLabel8.setText("Конечная частота, Мгц");
-
-        jTextField4.setText("jTextField4");
-
-        jLabel9.setText("Полоса, Мгц");
-
-        jTextField5.setText("jTextField5");
+        jLabel9.setText("Шаг калибровки, Мгц");
 
         jLabel10.setText("Число точек");
-
-        jTextField6.setText("jTextField6");
 
         jButton8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/icons8-закрыть-панель-50.png"))); // NOI18N
         jButton8.setBorderPainted(false);
@@ -103,6 +150,29 @@ public class Callibration_Main_Frame extends javax.swing.JFrame {
             }
         });
 
+        jLabel11.setText("Серийный номер");
+
+        Call_Serial.setEditable(false);
+        Call_Serial.setFocusable(false);
+
+        jLabel12.setText("Фильтр ПЧ");
+
+        PRC_Serial.setEditable(false);
+
+        Start_Freq_Str.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Гц", "кГц", "МГц" }));
+        Start_Freq_Str.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Start_Freq_StrActionPerformed(evt);
+            }
+        });
+
+        End_Freq_Str.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Гц", "кГц", "МГц" }));
+        End_Freq_Str.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                End_Freq_StrActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -110,9 +180,12 @@ public class Callibration_Main_Frame extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6)
-                    .addComponent(jLabel2)
-                    .addComponent(jLabel1)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel6)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel1))
+                        .addContainerGap())
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel3)
@@ -121,64 +194,95 @@ public class Callibration_Main_Frame extends javax.swing.JFrame {
                             .addComponent(jLabel7)
                             .addComponent(jLabel8)
                             .addComponent(jLabel9)
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(jButton13, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel10)))
+                            .addComponent(jLabel11))
                         .addGap(87, 87, 87)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 232, Short.MAX_VALUE)
-                            .addComponent(jTextField2)
-                            .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(243, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton8)
-                .addGap(19, 19, 19))
+                            .addComponent(PRC_Type, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(Short_Value, javax.swing.GroupLayout.DEFAULT_SIZE, 232, Short.MAX_VALUE)
+                            .addComponent(Load_Value)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(Start_Freq, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(Start_Freq_Str, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(End_Freq, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(End_Freq_Str, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(Step_Freq, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Point_str, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Call_Serial))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(1, 1, 1)
+                                .addComponent(jLabel12)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
+                                .addComponent(Filtr, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(31, 31, 31)
+                                .addComponent(PRC_Serial, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE))))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jButton13, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel10))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(46, 46, 46)
                 .addComponent(jLabel1)
-                .addGap(33, 33, 33)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel2)
-                .addGap(31, 31, 31)
+                .addGap(12, 12, 12)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel11)
+                    .addComponent(Call_Serial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Short_Value, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3))
                 .addGap(13, 13, 13)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(19, 19, 19)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
-                .addComponent(jLabel6)
-                .addGap(35, 35, 35)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel7)
-                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Load_Value, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(PRC_Type, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PRC_Serial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(29, 29, 29)
+                .addComponent(jLabel6)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(35, 35, 35)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel7)
+                            .addComponent(Start_Freq, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Start_Freq_Str, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel12)
+                            .addComponent(Filtr, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(28, 28, 28)))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8)
-                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(End_Freq, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(End_Freq_Str, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel9)
-                    .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Step_Freq, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel10)
-                    .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Point_str, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addComponent(jButton13, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(14, Short.MAX_VALUE))
         );
@@ -189,7 +293,7 @@ public class Callibration_Main_Frame extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addContainerGap(10, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -207,8 +311,25 @@ public class Callibration_Main_Frame extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton8ActionPerformed
 
     private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
-        // TODO add your handling code here:
+        XML_DATA xml=  new XML_DATA("VNAOptions");
+        Freq temp_freq = new Freq(Start_Freq.getText(),Start_Freq_Str.getSelectedItem().toString());
+        Options.put("Call_Start_Freq", temp_freq.getFreq_Str());
+        temp_freq = new Freq(End_Freq.getText(),Start_Freq_Str.getSelectedItem().toString());
+        Options.put("Call_End_Freq", temp_freq.getFreq_Str());
+        Options.put("Call_Step_Freq", Step_Freq.getText());
+        Options.put("Call_Point", Point_str.getText());
+        FiltrPH fil = new FiltrPH(Filtr.getSelectedItem().toString());
+        Options.put("Filtr_PH", fil.getString());
+        xml.write_HashMap(Options);
     }//GEN-LAST:event_jButton13ActionPerformed
+
+    private void Start_Freq_StrActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Start_Freq_StrActionPerformed
+   
+    }//GEN-LAST:event_Start_Freq_StrActionPerformed
+
+    private void End_Freq_StrActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_End_Freq_StrActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_End_Freq_StrActionPerformed
 
     /**
      * @param args the command line arguments
@@ -240,17 +361,30 @@ public class Callibration_Main_Frame extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new Callibration_Main_Frame().setVisible(true);
+                
             }
         });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTextField Call_Serial;
+    private javax.swing.JTextField End_Freq;
+    private javax.swing.JComboBox<String> End_Freq_Str;
+    private javax.swing.JComboBox<String> Filtr;
+    private javax.swing.JTextField Load_Value;
+    private javax.swing.JTextField PRC_Serial;
+    private javax.swing.JComboBox<String> PRC_Type;
+    private javax.swing.JTextField Point_str;
+    private javax.swing.JTextField Short_Value;
+    private javax.swing.JTextField Start_Freq;
+    private javax.swing.JComboBox<String> Start_Freq_Str;
+    private javax.swing.JTextField Step_Freq;
     private javax.swing.JButton jButton13;
     private javax.swing.JButton jButton8;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -260,11 +394,8 @@ public class Callibration_Main_Frame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
-    private javax.swing.JTextField jTextField6;
+    private javax.swing.JComboBox<String> nominal_unit;
+    private javax.swing.JComboBox<String> nominal_unit1;
+    private javax.swing.JComboBox<String> nominal_unit2;
     // End of variables declaration//GEN-END:variables
 }

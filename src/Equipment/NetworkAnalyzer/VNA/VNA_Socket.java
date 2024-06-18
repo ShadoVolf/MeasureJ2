@@ -47,7 +47,10 @@ public class VNA_Socket {
        String result = null;
         OutputStream outstream = null;
         try {
-            if (client.isClosed()){
+            if (client == null){            //В случае первого запуска
+               client = new Socket (IP, port) ; //открываем порт
+            }
+            if (client.isClosed()){   // Если соединение закрыто открваем его
                 client = new Socket (IP, port) ;
             }
             outstream = client .getOutputStream();
