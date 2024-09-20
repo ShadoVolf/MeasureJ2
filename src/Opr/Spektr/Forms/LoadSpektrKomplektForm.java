@@ -8,6 +8,7 @@ import Opr.Spektr.Data;
 import Opr.Spektr.Komplekt;
 import Opr.Spektr.Komplekt_TableModel;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  *
@@ -136,10 +137,13 @@ public class LoadSpektrKomplektForm extends javax.swing.JFrame {
         int SelRow=idtable.getSelectedRow();
         String SelID = (String)idtable.getValueAt(SelRow, 0);
         Data t = new Data();
-        t.deleteSpektrKomplekt(SelID);
+        HashMap mskList = t.deleteSpektrKomplekt(SelID);
         UpdateTable();
         Main.AppendLogText("Удалены данные комплекта "+SelID);
         Main.UpdateMSKList();
+        Main.CancelWriteRQ(mskList, SelID);
+        Main.AppendLogText("Списание мск отменено "+SelID);
+        
     }//GEN-LAST:event_deleteButtonActionPerformed
 
     private void closeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeButtonActionPerformed

@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Map;
 import javax.imageio.ImageIO;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
@@ -223,7 +224,7 @@ private ArrayList NomList;
         viewF_Button = new javax.swing.JButton();
         jLabel11 = new javax.swing.JLabel();
         edtID = new javax.swing.JTextField();
-        jButton3 = new javax.swing.JButton();
+        LoadSpektrKomplekt_Button = new javax.swing.JButton();
         jLabel12 = new javax.swing.JLabel();
         NewFiltrID_button = new javax.swing.JButton();
         jLabel13 = new javax.swing.JLabel();
@@ -239,6 +240,8 @@ private ArrayList NomList;
         SearchRight = new javax.swing.JButton();
         WorkButton1 = new javax.swing.JButton();
         ShowBlank = new javax.swing.JCheckBox();
+        Write_To_MSK_Button = new javax.swing.JButton();
+        Write_To_MSK_Cancel_Button1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -393,12 +396,12 @@ private ArrayList NomList;
 
         edtID.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
 
-        jButton3.setBackground(new java.awt.Color(255, 255, 255));
-        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/icons8-содержание-32.png"))); // NOI18N
-        jButton3.setBorderPainted(false);
-        jButton3.addActionListener(new java.awt.event.ActionListener() {
+        LoadSpektrKomplekt_Button.setBackground(new java.awt.Color(255, 255, 255));
+        LoadSpektrKomplekt_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/icons8-содержание-32.png"))); // NOI18N
+        LoadSpektrKomplekt_Button.setBorderPainted(false);
+        LoadSpektrKomplekt_Button.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton3ActionPerformed(evt);
+                LoadSpektrKomplekt_ButtonActionPerformed(evt);
             }
         });
 
@@ -520,6 +523,26 @@ private ArrayList NomList;
 
         ShowBlank.setToolTipText("Отображать пустые МСК");
 
+        Write_To_MSK_Button.setBackground(new java.awt.Color(255, 255, 255));
+        Write_To_MSK_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/export_database_icon_211954.png"))); // NOI18N
+        Write_To_MSK_Button.setToolTipText("Списать номера блоков в RQ");
+        Write_To_MSK_Button.setBorderPainted(false);
+        Write_To_MSK_Button.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Write_To_MSK_ButtonActionPerformed(evt);
+            }
+        });
+
+        Write_To_MSK_Cancel_Button1.setBackground(new java.awt.Color(255, 255, 255));
+        Write_To_MSK_Cancel_Button1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/removethedatabase_theapplication_delet_3361.png"))); // NOI18N
+        Write_To_MSK_Cancel_Button1.setToolTipText("Отменить списание блоков в RQ");
+        Write_To_MSK_Cancel_Button1.setBorderPainted(false);
+        Write_To_MSK_Cancel_Button1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Write_To_MSK_Cancel_Button1ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -559,7 +582,7 @@ private ArrayList NomList;
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addGap(22, 22, 22)
-                                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(LoadSpektrKomplekt_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addGap(180, 180, 180)
                                         .addComponent(edtSerialN))
                                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -579,25 +602,33 @@ private ArrayList NomList;
                                                     .addComponent(NomCount_edt, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
                                                     .addComponent(jLabel10)
                                                     .addComponent(typeCmb, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                            .addComponent(switch_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                                .addGap(84, 84, 84))
+                                            .addComponent(switch_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(openDataButton, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGap(27, 27, 27))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                                 .addGap(101, 101, 101)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                                         .addComponent(viewF_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(76, 76, 76))
+                                        .addGap(19, 19, 19))
                                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                                         .addComponent(WorkButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                         .addComponent(WorkButton, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(210, 210, 210)))))))
+                                        .addGap(79, 79, 79)
+                                        .addComponent(NewFiltrID_button, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(16, 16, 16)))))))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(78, 78, 78)
+                        .addGap(135, 135, 135)
                         .addComponent(jLabel5)
                         .addGap(137, 137, 137))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(Write_To_MSK_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Write_To_MSK_Cancel_Button1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 272, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addContainerGap())))
             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -612,11 +643,7 @@ private ArrayList NomList;
                         .addComponent(SearchRight)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(optButton, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(NewFiltrID_button, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(openDataButton, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(179, 179, 179)
                 .addComponent(viewKomplekt, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(delButton, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -637,7 +664,7 @@ private ArrayList NomList;
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel11, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jButton3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(LoadSpektrKomplekt_Button, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(edtSerialN))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -652,6 +679,8 @@ private ArrayList NomList;
                                 .addGap(9, 9, 9)
                                 .addComponent(jButton1)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(openDataButton, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
                                 .addComponent(switch_Button))
                             .addComponent(jScrollPane1))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -695,7 +724,9 @@ private ArrayList NomList;
                                             .addComponent(typeCmb, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addComponent(viewF_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(WorkButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(WorkButton1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(NewFiltrID_button, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addGap(0, 0, Short.MAX_VALUE)
                                         .addComponent(WorkButton, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE))))
@@ -703,16 +734,18 @@ private ArrayList NomList;
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jLabel5)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 473, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 473, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(Write_To_MSK_Cancel_Button1, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(Write_To_MSK_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(closeButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(viewKomplekt, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(openDataButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(delButton, javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                        .addComponent(NewFiltrID_button, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(optButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                    .addComponent(optButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE))))
                         .addGap(11, 11, 11))))
         );
 
@@ -739,7 +772,67 @@ public void SaveKomplekt_(){
             AppendLogText("Комплект тип "+String.valueOf(KomplektData.getType())+" ID "+String.valueOf(KomplektData.getID())+ " Сохранен");
             setID(KomplektData.getID());
             UpdateMSKList(typeCmb.getSelectedItem().toString(),null); 
+            write_msk_rq();// Списываем МСК
+            
         } 
+}
+/**
+ * Списываем МСК
+ */
+private void write_msk_rq(){
+   // Выводим этот список в лог
+            AppendLogText("Список МСК "); 
+             WriteMSKList_toLog(KomplektData.getMskList());
+            AppendLogText("Списание блоков МСК...");
+            WriteMSKList_toLog(KomplektData.Bloks_To_RQ());
+            Data wr_M = new Data();
+            HashMap Msk_List =wr_M.Test_MSK_RQ(KomplektData.getMskList()); //Проверяем МСК и списываем их
+            if (!Msk_List.isEmpty()){
+             Iterator it1 = Msk_List.entrySet().iterator();
+                while(it1.hasNext()){
+                       Map.Entry msk_en= (Map.Entry)it1.next();
+                         if ((Boolean)msk_en.getValue()){
+                              AppendLogText("МСК  "+msk_en.getKey().toString()+" ...... Списана в архив");
+                         }
+                     }
+            }
+            else {
+                AppendLogText("Законченные МСК отсутсвуют ");
+            }
+}
+/**
+ * Выводим список мск в лог
+ * @param MSKList 
+ */
+private void WriteMSKList_toLog(HashMap MSKList){
+             Iterator it1 = MSKList.entrySet().iterator();
+             AppendLogText("МСК         Количество шт.");
+            while(it1.hasNext()){
+                Map.Entry msk_en= (Map.Entry)it1.next();
+                HashMap msk=(HashMap)msk_en.getValue();
+                float temp =Float.parseFloat(msk.get("Count").toString());
+                AppendLogText(msk.get("MSK").toString()+" ......"+String.valueOf(Math.round(temp)));  
+           }
+}
+/**
+ * Отмена списания в RQ
+     * @param MskList - список мск комплетка
+     * @param ID - номер ID комплекта
+ */
+public void CancelWriteRQ(HashMap MskList, String ID){
+    AppendLogText("Отмена списывание блоков комплект № "+ID);
+    KomplektData.Bloks_To_RQ_Cancel(); // отменяем списание блоков
+    Data wr_M = new Data();
+            HashMap Msk_List =wr_M.Cancel_Close_MSK_RQ(MskList); //Отменяем списание МСК
+            Iterator it1 = Msk_List.entrySet().iterator();
+            while(it1.hasNext()){
+                Map.Entry msk_en= (Map.Entry)it1.next();
+                if ((Boolean)msk_en.getValue()){
+                    AppendLogText("МСК  "+msk_en.getKey().toString()+" ...... Востановлена");
+                }
+            } 
+
+    AppendLogText("Отмена завершена");
 }
     
     private void closeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeButtonActionPerformed
@@ -829,7 +922,7 @@ public void SaveKomplekt_(){
               viewFreq.setVisible(true);
     }//GEN-LAST:event_viewF_ButtonActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+    private void LoadSpektrKomplekt_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LoadSpektrKomplekt_ButtonActionPerformed
       IDFrame = new LoadSpektrKomplektForm(this);
         Image image;
            try {
@@ -840,7 +933,7 @@ public void SaveKomplekt_(){
              }
              IDFrame.setLocationRelativeTo(null);
               IDFrame.setVisible(true);
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }//GEN-LAST:event_LoadSpektrKomplekt_ButtonActionPerformed
 
     private void NewFiltrID_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NewFiltrID_buttonActionPerformed
          if (!typeCmb.getSelectedItem().toString().equals("Все")){
@@ -961,6 +1054,25 @@ public void SaveKomplekt_(){
      AppendLogText("Комплектовка завершена...");
      WorkButton1.setVisible(false);
     }//GEN-LAST:event_WorkButton1ActionPerformed
+/**
+ * Списывает МСК с текущего комплетка
+ * @param evt 
+ */
+    private void Write_To_MSK_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Write_To_MSK_ButtonActionPerformed
+       if (!KomplektData.getID().equals("0")){
+           write_msk_rq(); 
+       }
+       
+    }//GEN-LAST:event_Write_To_MSK_ButtonActionPerformed
+/**
+ * Отмена списывания блоков и мск
+ * @param evt 
+ */
+    private void Write_To_MSK_Cancel_Button1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Write_To_MSK_Cancel_Button1ActionPerformed
+       if (!KomplektData.getID().equals("0")){
+           CancelWriteRQ(KomplektData.getMskList(), KomplektData.getID());
+       } 
+    }//GEN-LAST:event_Write_To_MSK_Cancel_Button1ActionPerformed
   /**
    * Подбор резонаторов для блока с определенным номиналом
    * @param KomplektType  тип фильтра
@@ -1043,6 +1155,7 @@ public void SaveKomplekt_(){
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel Komplekt_edt;
+    private javax.swing.JButton LoadSpektrKomplekt_Button;
     private javax.swing.JTextArea LogText;
     private javax.swing.JLabel MskCount_edt;
     private javax.swing.JList<String> MskView;
@@ -1056,13 +1169,14 @@ public void SaveKomplekt_(){
     private javax.swing.JCheckBox ShowBlank;
     private javax.swing.JButton WorkButton;
     private javax.swing.JButton WorkButton1;
+    private javax.swing.JButton Write_To_MSK_Button;
+    private javax.swing.JButton Write_To_MSK_Cancel_Button1;
     private javax.swing.JButton closeButton;
     private javax.swing.JButton delButton;
     private javax.swing.JButton deleteMskButton;
     private javax.swing.JTextField edtID;
     private javax.swing.JTextField edtSerialN;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;

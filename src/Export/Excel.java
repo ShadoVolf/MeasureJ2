@@ -201,56 +201,8 @@ public class Excel {
         sheet3.setColumnWidth(2, 20*256);
         sheet3.setColumnWidth(3, 100*256);
         //Добавляем данные
-        HashMap blocks =  data.getBloks();
-        Iterator it = blocks.entrySet().iterator();
-        HashMap MskList = new HashMap();
-        while (it.hasNext()){
-            Map.Entry blok_en= (Map.Entry)it.next();
-            HashMap temp=(HashMap)blok_en.getValue();
-            HashMap block1 = (HashMap)temp.get("Blok1");
-            if (block1!=null){
-                if (block1.containsKey("MSK")){
-                    HashMap tempMsk = new HashMap();
-                    tempMsk.put("MSK", block1.get("MSK").toString());
-                    if (MskList.containsKey(block1.get("MSK").toString())){
-                        HashMap tempCount = (HashMap)MskList.get(block1.get("MSK").toString());
-                        double count = Double.parseDouble(tempCount.get("Count").toString());
-                        count++;
-                        tempMsk.put("Count", String.valueOf(count));
-                        String Numbers = tempCount.get("Numbers").toString();
-                        Numbers = Numbers+ ", "+block1.get("N").toString();
-                        tempMsk.put("Numbers", Numbers);
-                    }
-                    else {
-                       tempMsk.put("Count", "1"); 
-                       tempMsk.put("Numbers", block1.get("N").toString());
-                    }
-                 MskList.put(block1.get("MSK").toString(), tempMsk );
-                }
-            }
-           HashMap block2 = (HashMap)temp.get("Blok2"); 
-           if (block2!=null){
-                if (block2.containsKey("MSK")){
-                    HashMap tempMsk = new HashMap();
-                    tempMsk.put("MSK", block2.get("MSK").toString());
-                    if (MskList.containsKey(block2.get("MSK").toString())){
-                        HashMap tempCount = (HashMap)MskList.get(block2.get("MSK").toString());
-                        double count = Double.parseDouble(tempCount.get("Count").toString());
-                        count++;
-                        tempMsk.put("Count", String.valueOf(count));
-                        String Numbers = tempCount.get("Numbers").toString();
-                        Numbers = Numbers+ ", "+block2.get("N").toString();
-                        tempMsk.put("Numbers", Numbers);
-                    }
-                    else {
-                       tempMsk.put("Count", "1"); 
-                       tempMsk.put("Numbers", block2.get("N").toString());
-                    }
-                      MskList.put(block2.get("MSK").toString(), tempMsk );
-                }
-              
-            }
-        }
+        
+        HashMap MskList = data.getMskList();
         //Выводим на печать
         Iterator it1 = MskList.entrySet().iterator();
         int countmsk=2;

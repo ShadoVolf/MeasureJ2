@@ -5,6 +5,7 @@
 package Equipment.NetworkAnalyzer;
 
 import Equipment.NetworkAnalyzer.VNA.VNA_Socket;
+import Opr.Measure.Parameters.FiltrPH;
 import Opr.Measure.Parameters.Freq;
 import Opr.Measure.Parameters.Spc_Scan_Options;
 import java.util.ArrayList;
@@ -24,6 +25,55 @@ public class VNA_Calibration extends SwingWorker<List, Integer>{
     private final HashMap Data;
     
     public VNA_Calibration(int Step, Freq start, Freq end, int filtr, int point){
+        Cal_Step = createStep(Step,start, end);
+        Data = new HashMap();
+        Data.put("Filtr", filtr);
+        Data.put("Point", point);
+        Data.put("Delay", "10");
+        Data.put("Power", "-10");
+    }
+    /**
+     * Упрощеннный конструктор с загрузкой парамтеров калибтровки из файла конфигурации
+     */
+    public VNA_Calibration(){
+        VNA_Options vna_op = new VNA_Options();
+        HashMap options = vna_op.ReadOptions();
+        int Step;
+        Freq start;
+        Freq end;
+        int filtr;
+        int point;
+        if (options.containsKey("Call_Step_Freq")){ //Шаг калибровки
+            Step = Integer.parseInt(options.get("Call_Step_Freq").toString());
+        }
+        else {
+            Step = 10;
+        }
+        if (options.containsKey("Call_Point")){ // Количество точек калибровки
+            point = Integer.parseInt(options.get("Call_Point").toString());
+        }
+        else {
+            point = 1000;
+        }
+        if (options.containsKey("Call_Start_Freq")){ //Начальная частота калибровки
+            start = new Freq(options.get("Call_Start_Freq").toString(),"Гц");
+        }
+        else {
+            start = new Freq("1000000","Гц");
+        }
+        if (options.containsKey("Call_End_Freq")){ // Конеечная частота калибровки
+            end = new Freq(options.get("Call_End_Freq").toString(),"Гц");
+        }
+        else {
+            end = new Freq("150000000","Гц");
+        }
+        if (options.containsKey("Filtr_PH")){ //Фильтр ПЧ для калибровки
+            FiltrPH temp = new FiltrPH(options.get("Filtr_PH").toString());
+            filtr = temp.getValue();
+        }
+        else {
+            filtr = 50;
+        }
         Cal_Step = createStep(Step,start, end);
         Data = new HashMap();
         Data.put("Filtr", filtr);
@@ -107,5 +157,28 @@ public class VNA_Calibration extends SwingWorker<List, Integer>{
       protected void done() {
                
      }
-              
+      /**
+       * Загрузка файла калибровки в зависимотси от требуемой частоты и полосы
+       * @param Center - центральная частота
+       * @param Span- полоса
+       * @return 
+       */
+  public List Load_Callibration(Freq Center, Freq Span){
+      ArrayList log = new ArrayList();
+      VNA_Socket vna_s =  new VNA_Socket(); // Подключаем анализатор цепей
+      log.add("Подключение к анализатору цепей... "+Utility.getDateStamp());
+      log.add(vna_s.getType());
+      double start_freq = Center.getFreq() - Span.getFreq();
+      double end_freq = Center.getFreq() + Span.getFreq();
+      log.add("Полоса частот "+String.valueOf(start_freq)+"..."+String.valueOf(end_freq));
+      for (Object key:Cal_Step){
+          HashMap temp = (HashMap)key;
+          if (Double.parseDouble(temp.get("Start").toString())<start_freq & Double.parseDouble(temp.get("End").toString())>end_freq){
+              vna_s.LoadCallibration("C:\\TRVNA\\State\\"+temp.get("File").toString()+ ".cal");
+              log.add("Загружен файл калибровки "+"C:\\TRVNA\\State\\"+temp.get("File").toString()+ ".cal");
+              log.add("Полоса калибровки "+temp.get("Start").toString()+"..."+temp.get("End").toString());
+          }
+      }
+      return log;
+  }            
 }

@@ -4,20 +4,32 @@
  */
 package Opr.Measure.Parameters.Forms;
 
+import Opr.Measure.Parameters.Scan_options;
+import Opr.Measure.Parameters.Spc;
+import java.awt.Image;
+import java.io.IOException;
+import javax.imageio.ImageIO;
+import measurej2.MeasureJ2;
+
 /**
  *
  * @author dima
  */
 
 public class Measure_Algoritms_Frame extends javax.swing.JFrame {
-
+private Scan_Options_Frame Search;
+private final Spc Options;
     /**
      * Creates new form Measure_Algoritms_Frame
      */
     private final MeasureOptionsFrame main;
-    public Measure_Algoritms_Frame(MeasureOptionsFrame Main) {
+    public Measure_Algoritms_Frame(MeasureOptionsFrame Main, Spc options) {
         initComponents();
         main=Main;
+        Options = options;
+        
+        Search_Check.setSelected(Options.getSearchState());
+        
     }
 
     /**
@@ -30,8 +42,8 @@ public class Measure_Algoritms_Frame extends javax.swing.JFrame {
     private void initComponents() {
 
         jButton8 = new javax.swing.JButton();
-        jCheckBox1 = new javax.swing.JCheckBox();
-        jButton1 = new javax.swing.JButton();
+        Search_Check = new javax.swing.JCheckBox();
+        Search_Button = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jComboBox1 = new javax.swing.JComboBox<>();
         jButton2 = new javax.swing.JButton();
@@ -66,9 +78,14 @@ public class Measure_Algoritms_Frame extends javax.swing.JFrame {
             }
         });
 
-        jCheckBox1.setText("Первичный поиск");
+        Search_Check.setText("Первичный поиск");
 
-        jButton1.setText("Настройки");
+        Search_Button.setText("Настройки");
+        Search_Button.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Search_ButtonActionPerformed(evt);
+            }
+        });
 
         jLabel1.setText("Определение последовательного резонанса");
 
@@ -127,13 +144,13 @@ public class Measure_Algoritms_Frame extends javax.swing.JFrame {
                             .addComponent(jComboBox3, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jComboBox2, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jCheckBox1)
+                                .addComponent(Search_Check)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 157, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Search_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -146,8 +163,8 @@ public class Measure_Algoritms_Frame extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(35, 35, 35)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jCheckBox1)
-                    .addComponent(jButton1))
+                    .addComponent(Search_Check)
+                    .addComponent(Search_Button))
                 .addGap(32, 32, 32)
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)
@@ -195,6 +212,29 @@ public class Measure_Algoritms_Frame extends javax.swing.JFrame {
          main.setVisible(true);
     }//GEN-LAST:event_formWindowClosed
 
+    private void Search_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Search_ButtonActionPerformed
+       Search= new Scan_Options_Frame("Search", Options, this);
+                 
+       Image image;
+        try {
+            image = ImageIO.read(MeasureJ2.class.getResourceAsStream("Images/morion32.png"));
+             Search.setIconImage(image);
+        } catch (IOException ex) {
+            
+        }
+       Search.setLocationRelativeTo(null);
+       Search.setVisible(true);
+       this.setVisible(false);
+    }//GEN-LAST:event_Search_ButtonActionPerformed
+    /**
+     * Изменяет опции сканирования для заданного типа
+     * @param Type
+     * @param data 
+     */
+    public void UpdateSpcData(String Type, Scan_options data){
+        Options.setScanOptions(Type, data);
+    }
+    
     /**
      * @param args the command line arguments
      */
@@ -231,14 +271,14 @@ public class Measure_Algoritms_Frame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton Search_Button;
+    private javax.swing.JCheckBox Search_Check;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
     private javax.swing.JButton jButton8;
-    private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JComboBox<String> jComboBox3;

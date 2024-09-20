@@ -189,8 +189,8 @@ public class VNA_Socket {
             }
             outstream = client .getOutputStream();
             PrintWriter out = new PrintWriter(outstream);
-            out.print("TRIG:SOUR BUS\n"); // Установка управддения тригенром запуска на шину.
-            out.print("TRIG:SING\n"); // Установка управддения тригенром запуска на шину.
+            out.print("TRIG:SOUR BUS\n"); // Установка управления тригером запуска на шину.
+            out.print("TRIG:SING\n"); // Триггер на единичные измерения
             out.flush();
             out.print("*OPC?\n"); //Запрос на окончание выполнение команды
             out.flush();
@@ -241,7 +241,10 @@ public class VNA_Socket {
      
      return result;
  }  
- 
+ /**
+  * Загрузка файла калибровки
+  * @param Path 
+  */
  public void LoadCallibration(String Path){
       OutputStream outstream = null;
       try {

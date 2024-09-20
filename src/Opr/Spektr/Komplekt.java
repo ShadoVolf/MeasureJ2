@@ -115,6 +115,64 @@ public class Komplekt {
         
     }
     /**
+     * Создает список использованных блоков по мск с номерами и количеством
+     * @return 
+     */
+    public HashMap getMskList(){
+        HashMap blocks =  getBloks();
+        Iterator it = blocks.entrySet().iterator();
+        HashMap MskList = new HashMap();
+        while (it.hasNext()){
+            Map.Entry blok_en= (Map.Entry)it.next();
+            HashMap temp=(HashMap)blok_en.getValue();
+            HashMap block1 = (HashMap)temp.get("Blok1");
+            if (block1!=null){
+                if (block1.containsKey("MSK")){
+                    HashMap tempMsk = new HashMap();
+                    tempMsk.put("MSK", block1.get("MSK").toString());
+                    if (MskList.containsKey(block1.get("MSK").toString())){
+                        HashMap tempCount = (HashMap)MskList.get(block1.get("MSK").toString());
+                        double count = Double.parseDouble(tempCount.get("Count").toString());
+                        count++;
+                        tempMsk.put("Count", String.valueOf(count));
+                        String Numbers = tempCount.get("Numbers").toString();
+                        Numbers = Numbers+ ", "+block1.get("N").toString();
+                        tempMsk.put("Numbers", Numbers);
+                    }
+                    else {
+                       tempMsk.put("Count", "1"); 
+                       tempMsk.put("Numbers", block1.get("N").toString());
+                    }
+                 MskList.put(block1.get("MSK").toString(), tempMsk );
+                }
+            }
+           HashMap block2 = (HashMap)temp.get("Blok2"); 
+           if (block2!=null){
+                if (block2.containsKey("MSK")){
+                    HashMap tempMsk = new HashMap();
+                    tempMsk.put("MSK", block2.get("MSK").toString());
+                    if (MskList.containsKey(block2.get("MSK").toString())){
+                        HashMap tempCount = (HashMap)MskList.get(block2.get("MSK").toString());
+                        double count = Double.parseDouble(tempCount.get("Count").toString());
+                        count++;
+                        tempMsk.put("Count", String.valueOf(count));
+                        String Numbers = tempCount.get("Numbers").toString();
+                        Numbers = Numbers+ ", "+block2.get("N").toString();
+                        tempMsk.put("Numbers", Numbers);
+                    }
+                    else {
+                       tempMsk.put("Count", "1"); 
+                       tempMsk.put("Numbers", block2.get("N").toString());
+                    }
+                      MskList.put(block2.get("MSK").toString(), tempMsk );
+                }
+              
+            }
+        }
+        
+        return MskList;
+    }
+    /**
      * 
      * @param Pos - Номер позиции String
      * @return Возвращает значение номинальной частоты для данной позициии комплекта
@@ -143,6 +201,23 @@ public class Komplekt {
         Data  t= new Data();
         result=t.getSpektrID(ID_d);
         return result;
+    }
+    /**
+     * Списывает блоки в базе RQ
+     * @return 
+     */
+    public HashMap Bloks_To_RQ(){
+        Data dt = new Data();
+        HashMap result= dt.Write_Blocks_MSK_ALL(getMskList(), ID);
+        
+        return result;
+    }
+    /**
+     * Отмена списывания блоков
+     */
+    public void Bloks_To_RQ_Cancel(){
+        Data dt = new Data();
+        dt.Cancel_Bloks_Write(getMskList(), ID);
     }
     /**
      * 

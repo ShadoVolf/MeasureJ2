@@ -7,7 +7,7 @@ package Opr.Measure.Parameters;
 import java.util.HashMap;
 
 /**
- *
+ * Класс задающий настройки для проведения сууанирования
  * @author dima
  */
 public class Spc_Scan_Options {
@@ -15,7 +15,7 @@ public class Spc_Scan_Options {
    private  Freq EndFreq;
    private  Freq CenterFreq;
    private  Freq SpanFreq;
-   private final Freq Precision;
+   private  Freq Precision;
    private  int N;
    private FiltrPH filtr;
    private double delay;
@@ -40,7 +40,9 @@ public class Spc_Scan_Options {
     filtr = F_PH;
     power = Power;
     double Pr =(Span.getFreq()/N)/CenterFreq.getFreq("МГц");
-    Precision = new Freq(Pr, "10E-6");
+    Precision = new Freq();
+    Precision.setNominal(center.getFreq());
+    Precision.setFreq(Pr, "10E-6");
     data = new HashMap();    
     addToMap();
    }
@@ -86,7 +88,9 @@ public class Spc_Scan_Options {
          delay  = Double.parseDouble(Data.get("Delay").toString());
      }
     double Pr =(SpanFreq.getFreq()/N)/CenterFreq.getFreq("МГц");
-    Precision = new Freq(Pr, "10E-6");
+     Precision = new Freq();
+    Precision.setNominal(CenterFreq.getFreq());
+    Precision.setFreq(Pr, "10E-6");
     data = new HashMap();    // формуруем в выходной массив
     addToMap();
    }
@@ -126,7 +130,9 @@ public class Spc_Scan_Options {
     smooth = Smooth;
     Smooth_apperture = Apperture;
     double Pr =(Span.getFreq()/N)/CenterFreq.getFreq("МГц");
-    Precision = new Freq(Pr, "10E-6");
+     Precision = new Freq();
+    Precision.setNominal(center.getFreq());
+    Precision.setFreq(Pr, "10E-6");
     data = new HashMap(); 
     addToMap();
    setSmooth(smooth,Smooth_apperture);

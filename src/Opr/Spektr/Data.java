@@ -6,6 +6,7 @@
 package Opr.Spektr;
 
 import MSK.PSI.PSI_Numbers;
+import Servers.Apps.Send;
 import Servers.MySql.GetData;
 import Servers.MySql.SetData;
 import java.util.ArrayList;
@@ -89,7 +90,83 @@ public class Data extends measurej2.Utils.getData{
        result.put("Nominal", NomCount);
        return result;
    }
-    
+    /**
+     * Списывает дагнные блоков мск для указанного комплетка
+     * @param msklist - список msk
+     * @param id - ид комплекта
+     * @return MSK/Count/Number записанные блоки. Блоки которые уже списаны игнорируются
+     */
+    public HashMap Write_Blocks_MSK_ALL(HashMap msklist, String id){
+        HashMap result = new HashMap();
+        if (ConType.equals("HTTP")){
+            HashMap send_data =  new HashMap();
+            send_data.put("Command", "WriteMSKBlocks");
+            send_data.put("List", msklist);
+            send_data.put("ID", id);
+            HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
+            if (!temp.isEmpty()){
+                result = (HashMap)temp.get("result");
+                
+            }
+        }
+        return result;
+    }
+    /**
+     * Проверяет статус МСК если количество блоков в МСК равно 0 то она списывается в архив
+     * @param msklist - список мск 
+     * @return - Список мск в формате номер Мск - True/False True -если мск списана
+     */
+    public HashMap Test_MSK_RQ(HashMap msklist){
+        HashMap result = new HashMap();
+        if (ConType.equals("HTTP")){
+            HashMap send_data =  new HashMap();
+            send_data.put("Command", "TestMSKRQ");
+            send_data.put("List", msklist);
+            HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
+            if (!temp.isEmpty()){
+                result = (HashMap)temp.get("result");             
+            }
+        
+        }
+       return result; 
+    }
+   /**
+    * Отменяет закрытие мск
+    * @param msklist
+    * @return Список мск в формате номер Мск - True/False True -если мск заново открыта
+    */ 
+    public HashMap Cancel_Close_MSK_RQ(HashMap msklist){
+        HashMap result = new HashMap();
+        if (ConType.equals("HTTP")){
+            HashMap send_data =  new HashMap();
+            send_data.put("Command", "CloseCancel");
+            send_data.put("List", msklist);
+            HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
+            if (!temp.isEmpty()){
+                result = (HashMap)temp.get("result");             
+            }
+        
+        }
+       return result; 
+        
+        
+    }
+    /**
+     * отмена списания блоков RQ
+     * @param mskList
+     * @param ID 
+     */
+    public void Cancel_Bloks_Write(HashMap mskList, String ID){
+       if (ConType.equals("HTTP")){
+            HashMap send_data =  new HashMap();
+            send_data.put("Command", "WriteBlocksCancel");
+            send_data.put("List", mskList);
+            send_data.put("ID", ID);
+            Send.Data(send_data,"Spektr", Host, Port);
+
+        }
+        
+    }
     /**
      * Загружает набор границ для спектра для заданного пользователя. 0 - значения по умолчанию
      * @param Login_ID - ID пользователя
@@ -495,9 +572,13 @@ public class Data extends measurej2.Utils.getData{
     /**
      * Удаляет данные комплекта
      * @param ID - Номер комплекта
+     * @return - список мск комплекта
      */
-    public void deleteSpektrKomplekt(String ID){
-       Komplekt data = new Komplekt(ID);
+    public HashMap deleteSpektrKomplekt(String ID){
+       HashMap result = new HashMap();
+        Komplekt data = new Komplekt(ID);
+       data.Bloks_To_RQ_Cancel();
+       result =new HashMap(data.getMskList());
        data.Delete();
        removeSpektrData(ID);
        SetData t1 = new SetData("Spektr_Komplekt_ID",MySqlHost); 
@@ -506,6 +587,7 @@ public class Data extends measurej2.Utils.getData{
        usl.put("Value", ID);
        t1.delete(usl);
        t1.CloseDB();
+       return result;
     }
 
     /**

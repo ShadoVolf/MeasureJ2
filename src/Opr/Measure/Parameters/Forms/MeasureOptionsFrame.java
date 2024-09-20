@@ -4,6 +4,7 @@
  */
 package Opr.Measure.Parameters.Forms;
 
+import Opr.Measure.Parameters.Measure_Options;
 import Opr.Measure.Parameters.Spc;
 import Opr.Measure.Parameters.Spc_Data;
 import java.awt.Image;
@@ -37,6 +38,10 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
     public MeasureOptionsFrame(MeasureFrame Main) {
         main=Main;
         initComponents();
+        Measure_Type_Select.removeAllItems();
+        for (Object key: Measure_Options.getMeasureTypeList()){
+           Measure_Type_Select.addItem(key.toString());
+        }
     }
 
     /**
@@ -59,17 +64,17 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         edt_nominal = new javax.swing.JTextField();
         nominal_unit = new javax.swing.JComboBox<>();
-        jTextField2 = new javax.swing.JTextField();
+        Cn_Value = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        jCheckBox1 = new javax.swing.JCheckBox();
+        Cn_Check = new javax.swing.JCheckBox();
         jLabel3 = new javax.swing.JLabel();
         edt_Span = new javax.swing.JTextField();
         span_unit = new javax.swing.JComboBox<>();
         jLabel5 = new javax.swing.JLabel();
-        jRadioButton1 = new javax.swing.JRadioButton();
-        jRadioButton2 = new javax.swing.JRadioButton();
-        jTextField4 = new javax.swing.JTextField();
-        jTextField5 = new javax.swing.JTextField();
+        Power_dbm = new javax.swing.JRadioButton();
+        Power_uw = new javax.swing.JRadioButton();
+        Power_value = new javax.swing.JTextField();
+        Power_r_value = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jComboBox4 = new javax.swing.JComboBox<>();
@@ -83,7 +88,7 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
         edt_precision = new javax.swing.JTextField();
         precision_unit = new javax.swing.JComboBox<>();
         jLabel9 = new javax.swing.JLabel();
-        jComboBox6 = new javax.swing.JComboBox<>();
+        Measure_Type_Select = new javax.swing.JComboBox<>();
         jLabel10 = new javax.swing.JLabel();
         Alg_Button = new javax.swing.JButton();
         jLabel11 = new javax.swing.JLabel();
@@ -154,7 +159,7 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
 
         jLabel4.setText("пФ");
 
-        jCheckBox1.setText("Нагрузочная  емкость");
+        Cn_Check.setText("Нагрузочная  емкость");
 
         jLabel3.setText("Номинальная частота");
 
@@ -167,11 +172,11 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
 
         jLabel5.setText("Мощность");
 
-        buttonGroup1.add(jRadioButton1);
-        jRadioButton1.setText("дБм");
+        buttonGroup1.add(Power_dbm);
+        Power_dbm.setText("дБм");
 
-        buttonGroup1.add(jRadioButton2);
-        jRadioButton2.setText("мкВт");
+        buttonGroup1.add(Power_uw);
+        Power_uw.setText("мкВт");
 
         jLabel6.setText("R=");
 
@@ -214,7 +219,7 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
 
         jLabel9.setText("Режим измерения");
 
-        jComboBox6.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        Measure_Type_Select.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         jLabel10.setText("Алгоритмы");
 
@@ -267,21 +272,6 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(edt_precision, javax.swing.GroupLayout.DEFAULT_SIZE, 165, Short.MAX_VALUE)
-                                    .addComponent(edt_Span))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(precision_unit, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(span_unit, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(Scan_Options_Button)
-                                    .addComponent(Alg_Button))
-                                .addGap(31, 31, 31)
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jCheckBox5, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jRadioButton1)))
-                            .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(jPanel3Layout.createSequentialGroup()
                                         .addComponent(edt_nominal, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -291,25 +281,42 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
                                     .addComponent(jLabel8))
                                 .addGap(64, 64, 64)
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jCheckBox1)
+                                    .addComponent(Cn_Check)
                                     .addGroup(jPanel3Layout.createSequentialGroup()
                                         .addGap(102, 102, 102)
-                                        .addComponent(jRadioButton2))
+                                        .addComponent(Power_uw))
                                     .addGroup(jPanel3Layout.createSequentialGroup()
                                         .addGap(6, 6, 6)
                                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                             .addComponent(jLabel5)
-                                            .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(Cn_Value, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addComponent(jLabel6))
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addComponent(jLabel4)
-                                            .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                            .addComponent(Power_r_value, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                             .addComponent(jLabel2)
                             .addComponent(jLabel9)
-                            .addComponent(jComboBox6, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel10))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel10)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addComponent(Measure_Type_Select, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
+                                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                            .addComponent(edt_precision, javax.swing.GroupLayout.DEFAULT_SIZE, 165, Short.MAX_VALUE)
+                                            .addComponent(edt_Span))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(precision_unit, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(span_unit, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(Scan_Options_Button)
+                                            .addComponent(Alg_Button))))
+                                .addGap(31, 31, 31)
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jCheckBox5, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(Power_value, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(Power_dbm))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -323,7 +330,7 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
                                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                             .addComponent(Spc_Button, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                             .addComponent(Measure_Parameters_Buttonn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addContainerGap(38, Short.MAX_VALUE))
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel7)
@@ -346,14 +353,14 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
                 .addGap(14, 14, 14)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jCheckBox1)
+                        .addComponent(Cn_Check)
                         .addComponent(jLabel7))
                     .addComponent(jLabel3))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(edt_nominal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(nominal_unit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Cn_Value, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel4)
                     .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -386,8 +393,8 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGap(4, 4, 4)
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(jRadioButton1)
-                                    .addComponent(jRadioButton2)))
+                                    .addComponent(Power_dbm)
+                                    .addComponent(Power_uw)))
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGap(12, 12, 12)
                                 .addComponent(jLabel8)))
@@ -398,18 +405,18 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
                                     .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                         .addComponent(edt_precision, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addComponent(precision_unit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(Power_value, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGap(18, 18, 18)
                                 .addComponent(jLabel6))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                .addComponent(Power_r_value, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                 .addGap(5, 5, 5)
                 .addComponent(jLabel9)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jComboBox6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Measure_Type_Select, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel18)
                     .addComponent(Measure_Parameters_Buttonn))
                 .addGap(18, 18, 18)
@@ -562,7 +569,7 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_formWindowClosed
 
     private void Alg_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Alg_ButtonActionPerformed
-        alg= new Measure_Algoritms_Frame(this);
+        alg= new Measure_Algoritms_Frame(this,s_data);
                  
        Image image;
         try {
@@ -667,14 +674,36 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
                if (temp.get("VNA").toString().equals(VNA_Type_Select.getItemAt(VNA_Type_Select.getSelectedIndex()))){
                    Data_Label.setText(temp.get("Date").toString());
                    User_Label.setText(temp.get("Operator").toString());
-                   Spc_Data spc =   new Spc_Data();
-                   s_data = new Spc(spc.getSpc(Spc_Select.getSelectedItem().toString(), VNA_Type_Select.getSelectedItem().toString()));
+                   Spc_Data spc_class =   new Spc_Data();
+                   //Получаем спецификацию из БД
+                   s_data = new Spc(spc_class.getSpc(Spc_Select.getSelectedItem().toString(), VNA_Type_Select.getSelectedItem().toString()));
+                   //Выводим номинальную частоту
                    edt_nominal.setText(s_data.getNominal().getFreq_Str("МГц"));
                    nominal_unit.setSelectedItem("МГц");
+                   //ВЫводим полосу поиска
                    edt_Span.setText(s_data.getSpan().getFreq_Str("Гц"));
                    span_unit.setSelectedItem("Гц");
+                   //Выводим точность измерения   
                    edt_precision.setText(s_data.getPrecision().getFreq_Str("10E-6"));
                    precision_unit.setSelectedItem("10E-6");
+                   //Выводим мощность
+                   if (s_data.getPower().getPowerUnit().equals("мкВт")){
+                       Power_uw.setSelected(true);
+                       Power_dbm.setSelected(false);
+                       Power_value.setText(String.valueOf(s_data.getPower().getUW()));
+                       Power_r_value.setText(s_data.getPower().getPower_R());
+                   }
+                   else {
+                       Power_uw.setSelected(false);
+                       Power_dbm.setSelected(true);
+                       Power_value.setText(String.valueOf(s_data.getPower().getDbm()));
+                   }
+                   // Выводим нагрузочную емкость
+                   Cn_Value.setText(String.valueOf(s_data.getCn().getValue()));
+                   Cn_Check.setSelected(s_data.getCn().getState());
+                  //Выводим режим измерения
+                  Measure_Type_Select.setSelectedItem(s_data.getMeasureType());
+                   
                }
            }
        }
@@ -741,8 +770,15 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Alg_Button;
     private javax.swing.JButton BMode_Options_Button;
+    private javax.swing.JCheckBox Cn_Check;
+    private javax.swing.JTextField Cn_Value;
     private javax.swing.JLabel Data_Label;
     private javax.swing.JButton Measure_Parameters_Buttonn;
+    private javax.swing.JComboBox<String> Measure_Type_Select;
+    private javax.swing.JRadioButton Power_dbm;
+    private javax.swing.JTextField Power_r_value;
+    private javax.swing.JRadioButton Power_uw;
+    private javax.swing.JTextField Power_value;
     private javax.swing.JButton Save_OPTIONS;
     private javax.swing.JButton Scan_Options_Button;
     private javax.swing.JButton Spc_Button;
@@ -756,14 +792,12 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
     private javax.swing.JTextField edt_precision;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton8;
-    private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JCheckBox jCheckBox2;
     private javax.swing.JCheckBox jCheckBox3;
     private javax.swing.JCheckBox jCheckBox4;
     private javax.swing.JCheckBox jCheckBox5;
     private javax.swing.JCheckBox jCheckBox6;
     private javax.swing.JComboBox<String> jComboBox4;
-    private javax.swing.JComboBox<String> jComboBox6;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -784,11 +818,6 @@ public class MeasureOptionsFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JRadioButton jRadioButton1;
-    private javax.swing.JRadioButton jRadioButton2;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
     private javax.swing.JTextField jTextField7;
     private javax.swing.JComboBox<String> nominal_unit;
     private javax.swing.JComboBox<String> precision_unit;

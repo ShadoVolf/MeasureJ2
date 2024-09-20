@@ -23,7 +23,7 @@ public class Spc_Data {
     */
   public ArrayList getList(String Vna){
       ArrayList result;
-      Read re = new Read("TR1300_Spc");
+      Read re = new Read("vna_spc");
         HashMap usl=null;
          if (Vna!=null){
              usl = new HashMap();
@@ -42,7 +42,7 @@ public class Spc_Data {
    */
   public ArrayList getSpcListByName(String Name){
       ArrayList result;
-      Read re = new Read("TR1300_Spc");
+      Read re = new Read("vna_spc");
       HashMap usl = new HashMap();
       usl.put("Name", Name);
       result = re.Read(usl, null, 0);
@@ -58,7 +58,7 @@ public class Spc_Data {
    */
   public HashMap getSpc(String Name, String VNA_Type){
       HashMap result =  new HashMap();
-      Read re = new Read("TR1300_Spc");
+      Read re = new Read("vna_spc");
       HashMap usl = new HashMap();
       usl.put("Name", Name);
       usl.put("VNA", VNA_Type);
@@ -72,7 +72,7 @@ public class Spc_Data {
           usl1.put("SPC_ID", SPC_ID);
           Read re_1 = new Read("vna_spc_data"); 
           ArrayList temp_result = re_1.Read(usl1, null, 0); //Получаем данные спецификации из БД
-          result = Utility.Table_To_HashMap(temp_result, "Parametr", "Value");
+          result = Utility.Table_To_HashMap(temp_result, "Parametr", "Value"); //Преобразуем спецификацию в форму Map
           
       }
  
