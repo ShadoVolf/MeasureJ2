@@ -808,7 +808,7 @@ public class Data extends measurej2.Utils.getData{
             if (N!=null){
                 usl1.put("N",N);
             }
-        usl1.put("Sort", "0");
+        usl1.put("Sort", "N");
         Vector M_data=t1.getArray(usl1, FieldsPSI);
         Iterator it=M_data.iterator();
             if (isExist){
