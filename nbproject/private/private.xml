@@ -30,10 +30,13 @@
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Scan_options.java</file>
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Spc_Scan_Options.java</file>
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Forms/MeasureOptionsFrame.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/measurej2/MeasureJ2.java</file>
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Forms/MeasureFrame.java</file>
-            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Equipment/NetworkAnalyzer/Measure.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Spektr/Data.java</file>
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Equipment/NetworkAnalyzer/VNA_Calibration.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Spektr/Forms/SelectMSKForm.java</file>
             <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/Opr/Measure/Parameters/Forms/Scan_Options_Frame.java</file>
+            <file>file:/D:/Documents/NetBeans18Projects/MeasureJ2/MeasureJ2/src/measurej2/Conection/ConnectToServers.java</file>
         </group>
     </open-files>
 </project-private>

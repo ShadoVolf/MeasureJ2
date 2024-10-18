@@ -860,11 +860,20 @@ public class Data extends measurej2.Utils.getData{
      * @param Msk
      */
     public void deleteMSK(String Msk){
-       Delete t = new Delete("Spektr_MSK");
+       ArrayList MskPsiData=LoadMSKData(Msk);//загружаем данные из таблицы PSIDATA
+       Iterator it = MskPsiData.iterator();
+       while (it.hasNext()){ //Модифицируем данные таблицы PSIDATA устанавливает Filtr_Freq=1E+30
+           HashMap temp = (HashMap)it.next();
+           temp.put("Filtr_Freq", "1E+30");
+       }
+       MSK.PSI.Data t1= new MSK.PSI.Data();
+       t1.UpdatePsiData("Filtr_Freq",MskPsiData);//Сохраняем данные мск
+       
+       Delete del = new Delete("Spektr_MSK"); //Удаляем МСК спектра
        HashMap usl = new HashMap();
        usl.put("ID", "MSK");
        usl.put("Value",Msk);
-       t.Delete(usl);
+       del.Delete(usl);
        
    }
 

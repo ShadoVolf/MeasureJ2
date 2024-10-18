@@ -89,7 +89,8 @@ public class ResonatorBarcodeFrame extends javax.swing.JFrame {
 
         edtNumbers.setEditable(false);
         edtNumbers.setBackground(new java.awt.Color(204, 204, 255));
-        edtNumbers.setForeground(new java.awt.Color(255, 102, 102));
+        edtNumbers.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        edtNumbers.setForeground(new java.awt.Color(0, 0, 0));
         edtNumbers.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -124,7 +125,7 @@ public class ResonatorBarcodeFrame extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGap(47, 47, 47)
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 67, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 61, Short.MAX_VALUE)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(edtN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)

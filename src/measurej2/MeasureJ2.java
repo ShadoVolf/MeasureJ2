@@ -10,10 +10,12 @@ import ConfigUtils.ReadConfig;
 import ConfigUtils.WriteConfig;
 import Opr.Delivery.WareHouseDeliveryForm;
 import Opr.Select.Form.SelectFrame;
+import Servers.Apps.Send;
 import java.awt.Image;
 import java.io.File;
 import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -23,6 +25,7 @@ import measurej2.Config.Config_Template;
 import measurej2.Login.AuthForm;
 import measurej2.Login.KeySearch;
 import measurej2.Login.Start_Frame;
+import static measurej2.Utils.Utils.getID;
 import updateutils.Update;
 
 
@@ -37,6 +40,8 @@ public class MeasureJ2 {
   private static String ID;
   private static WareHouseDeliveryForm Ware;
   private static SelectFrame Sel_Frame;
+  private static String IP;
+  private static int Port;
     /**
      * @param args the command line arguments
      */
@@ -79,58 +84,53 @@ public class MeasureJ2 {
       if (Config!=null){
           if (!Config.isEmpty()){
              load.setStatus("Конфигурация загружена...", 1);
-            /* try {
-                  Thread.sleep(300);
-              } catch (InterruptedException ex) {
-                  Logger.getLogger(MeasureJ2.class.getName()).log(Level.SEVERE, null, ex);
-              }
-*/
+
              load.setStatus("Поиск серверов...", 2);
              if(!ConnectToServers.TestServers(Config)){
-               load.setStatus("Соединение установлено... Сервер "+measurej2.Options.Options.getConnectionType()+"  IP "+measurej2.Options.Options.getActiveServer().get("IP").toString()+":"+measurej2.Options.Options.getActiveServer().get("Port").toString(), 3);
-               /*  try {
-                     Thread.sleep(500);
-                 } catch (InterruptedException ex) {
-                     Logger.getLogger(MeasureJ2.class.getName()).log(Level.SEVERE, null, ex);
-                 }
-*/
+               load.setStatus("Соединение установлено... Сервер "+measurej2.Options.Options.getConnectionType()+
+                       "  IP "+measurej2.Options.Options.getActiveServer().get("IP").toString()+
+                       ":"+measurej2.Options.Options.getActiveServer().get("Port").toString(), 3);
+               IP =measurej2.Options.Options.getActiveServer().get("IP").toString();
+               Port = Integer.parseInt(measurej2.Options.Options.getActiveServer().get("Port").toString());
                load.setStatus("Проверка обновлений программы",6);
-                
-               HashMap local= new HashMap();
-               local.put("ProgramType", measurej2.Options.Options.getProgramName());
-               local.put("Version", measurej2.Options.Options.getVersion());
-               String FileName=DiskUtils.FilesUtils.CurrentDir()+measurej2.Options.Options.getProgramName()+".jar";
+               //Проверяем наличие регистрации программы
+               ID= getID(IP,Port);
                
-             
-                 try {
-                     local.put("MD5", DiskUtils.FilesUtils.GetMD5String(FileName).get("MD5"));
-                 } catch (IOException ex) {
-                     Logger.getLogger(MeasureJ2.class.getName()).log(Level.SEVERE, null, ex);
-                 } catch (NoSuchAlgorithmException ex) {
-                     Logger.getLogger(MeasureJ2.class.getName()).log(Level.SEVERE, null, ex);
-                 }
                
-               Update up= new Update(measurej2.Options.Options.getConnectionType(),measurej2.Options.Options.getActiveServer().get("IP").toString(),measurej2.Options.Options.getActiveServer().get("Port").toString(),local);
+               
+               // Проверка обновления
+           
+                 Update up_1 = new Update(ID, "HTTP",IP,Port); 
+                 ArrayList update_list =up_1.getFilesList(measurej2.Utils.SystemUtils.getIPLocal());//Получаем список файлов для обновления
+                 update_list = up_1.getFilesINF(update_list);
+                 measurej2.Utils.SystemUtils.printTableUpdateFilesList(update_list);
+                 ArrayList files = up_1.getFilesUpdated(update_list, measurej2.Utils.SystemUtils.getIPLocal());
+                 ArrayList out =up_1.SaveUpdatedFiles(files);
+                    if (!out.isEmpty())
+                    {
+                                      Export.CSV.write(out, "Update.info");  
+                                      System.err.println("Program out of date. Please restart...");
+                                      //System.exit(0);
+                     }else {                
+                        File rf=  new File("Update.info");   //Если обновлений не найдено удаляем файл
+                            if (rf.exists())
+                                {
+                                rf.delete();
+                                }
+                    }
+               /*Update up= new Update(measurej2.Options.Options.getConnectionType(),measurej2.Options.Options.getActiveServer().get("IP").toString(),measurej2.Options.Options.getActiveServer().get("Port").toString(),local);
                boolean needUpdate=up.isNeedUpdate();
-               
-          /*     
-                try {
-                     Thread.sleep(1000);
-                 } catch (InterruptedException ex) {
-                     Logger.getLogger(MeasureJ2.class.getName()).log(Level.SEVERE, null, ex);
-                 }
-               */ 
+               */
+         
                  try {
-                     /*
-                     Thread.sleep(1000);
-                   */
+
                      load.setStatus("Авторизация...", 4);
                      
                      load.setStatus("Поиск электронного ключа...", 4);
                      measurej2.Options.Options.setUser(KeySearch.getUserEkey());
                      if ((Boolean)measurej2.Options.Options.getUser().get("authorization")){
                      load.setStatus("Пользователь "+measurej2.Options.Options.getUser().get("Fname").toString()+" "+measurej2.Options.Options.getUser().get("NName").toString(), 5);
-                     Thread.sleep(1000);
+                     Thread.sleep(1);
                      }
                      else {
                        load.setStatus("Ключ не найден...", 4);  
@@ -172,7 +172,7 @@ public class MeasureJ2 {
         if ((Boolean)measurej2.Options.Options.getUser().get("authorization")){
            load.setStatus("Пользователь "+measurej2.Options.Options.getUser().get("Fname").toString()+" "+measurej2.Options.Options.getUser().get("NName").toString(), 5); 
             try {
-                Thread.sleep(1000);
+                Thread.sleep(1);
                 Sel_Frame= new SelectFrame();
                  Sel_Frame.setTitle("Выбор операции");
        Image image;

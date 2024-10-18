@@ -313,7 +313,7 @@ public class Utility {
    }
       public static boolean isDigit(String s) throws NumberFormatException {
     try {
-        Integer.parseInt(s);
+        Integer.valueOf(s);
         return true;
     } catch (NumberFormatException e) {
         return false;
@@ -328,17 +328,15 @@ public class Utility {
   PrinterJob pj = PrinterJob.getPrinterJob();
   pj.setJobName(" Print Component ");
 
-  pj.setPrintable (new Printable() {    
-    public int print(Graphics pg, PageFormat pf, int pageNum){
+  pj.setPrintable ((Graphics pg, PageFormat pf, int pageNum) -> {
       if (pageNum > 0){
-      return Printable.NO_SUCH_PAGE;
+          return Printable.NO_SUCH_PAGE;
       }
 
       Graphics2D g2 = (Graphics2D) pg;
       g2.translate(pf.getImageableX(), pf.getImageableY());
       component.paint(g2);
       return Printable.PAGE_EXISTS;
-    }
   });
   if (pj.printDialog() == false)
   return;

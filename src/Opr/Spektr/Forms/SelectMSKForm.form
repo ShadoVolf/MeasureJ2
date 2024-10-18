@@ -854,6 +854,9 @@
           <Properties>
             <Property name="toolTipText" type="java.lang.String" value="&#x41e;&#x442;&#x43e;&#x431;&#x440;&#x430;&#x436;&#x430;&#x442;&#x44c; &#x43f;&#x443;&#x441;&#x442;&#x44b;&#x435; &#x41c;&#x421;&#x41a;"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ShowBlankActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="Write_To_MSK_Button">
           <Properties>

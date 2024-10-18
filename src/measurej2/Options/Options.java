@@ -27,7 +27,15 @@ public class Options {
   private static final String ProgramName="MeasureJ2";
   private static final String Version="0.0.5";
   private static String MarkerType;
+  private static String ID;
   
+  
+ public static void setID(String id){
+      ID=id;
+  } 
+ public static String getID(){
+      return ID;
+  }
   public static void setMarkerType(String Marker){
       MarkerType=Marker;
   }

@@ -5,7 +5,11 @@
  */
 package measurej2.Utils;
 
+import Servers.Apps.Send;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.HashMap;
+import static measurej2.Utils.SystemUtils.getIPLocal;
 
 
 /**
@@ -82,5 +86,34 @@ public class Utils {
         } catch (NumberFormatException e) {
             return defaultValue;
         }
-    }   
+    } 
+  
+   /**
+    * проверяет наличие регистрации программы в БД если ее нет регистрирует программу
+    * @param ServerIP
+    * @param ServerPort
+    * @return 
+    */
+   public static String getID(String ServerIP, int ServerPort){
+       String ID;
+        HashMap temp = new HashMap();      
+       temp.put("IP", getIPLocal());
+       temp.put("Type", "MeasureJ2");
+       temp.put("Serial", "User");
+      Object te = Send.Data(temp,"getProgramID", ServerIP, ServerPort);
+      if (te!=null)
+        {
+          ID=te.toString();
+        }
+      else 
+      {
+         Object tt=Send.Data(temp,"RegProgramID", ServerIP, ServerPort);
+         ID=tt.toString();
+      }
+      if (ID==null){
+          ID="";
+      }
+      measurej2.Options.Options.setID(ID);
+      return ID;
+  }
 }

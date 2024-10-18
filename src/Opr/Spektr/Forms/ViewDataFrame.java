@@ -42,6 +42,12 @@ public class ViewDataFrame extends javax.swing.JFrame {
     }
     public void chanheValue(){
         SaveButton.setEnabled(true);
+        MSK.PSI.Data t= new MSK.PSI.Data();
+       dataTableModel tbm=(dataTableModel)viewDataTable.getModel();
+       t.UpdatePsiData("Filtr_Freq",tbm.getData());
+       Opr.Spektr.Data t1= new Opr.Spektr.Data();
+       //String[] msk_st=msk.split(" ");
+       t1.UpdateMSKNumbers(msk, tbm.getNumbers());
     }
 
     /**

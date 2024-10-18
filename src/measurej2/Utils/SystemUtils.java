@@ -9,10 +9,15 @@ import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.net.SocketException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 
@@ -131,5 +136,58 @@ public class SystemUtils {
       
        return result; 
     }
+  /**
+  * Возвращает значение локального IP адреса компьютера
+  * @return 
+  */
+  public static String getIPLocal(){
+ InetAddress in = null;
+        try {
+
+            Enumeration e = NetworkInterface.getNetworkInterfaces();
+            while(e.hasMoreElements())
+            {
+                NetworkInterface n = (NetworkInterface) e.nextElement();
+                Enumeration ee = n.getInetAddresses();
+                while (ee.hasMoreElements())
+                {
+                    InetAddress i = (InetAddress) ee.nextElement();
+                    String tr = i.getHostAddress();
+                    if (tr.contains("172")){
+                        in=i;
+                    }
+                }
+            }
+            
+        } catch (SocketException ex) {
     
+            
+        }
+        return in.getHostAddress();
+    } 
+  
+    public static void printTableUpdateFilesList(ArrayList table){
+
+         System.out.println("Updated files table"); 
+
+       
+      TableList tl = new TableList(8, "Name", "Size","Size Local","Version","MD5","MD5 Local","Folder", "Updated").sortBy(0).withUnicode(false);
+       
+        for (Iterator it = table.iterator(); it.hasNext();)
+        {
+            HashMap key = (HashMap)it.next();
+            String Folder;
+            if (key.get("Folder")!=null){
+                Folder = key.get("Folder").toString();
+            }
+            else {
+                Folder="";
+            }
+            tl.addRow(key.get("Name").toString(), key.get("Size").toString(),key.get("Size_Local").toString(),key.get("Version").toString(),key.get("MD5").toString(),key.get("MD5_Local").toString(),Folder, key.get("Update").toString());
+        }
+//**********************************************************************************************
+         tl.print();
+
+      
+  }
 }

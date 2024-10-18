@@ -522,6 +522,11 @@ private ArrayList NomList;
         });
 
         ShowBlank.setToolTipText("Отображать пустые МСК");
+        ShowBlank.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ShowBlankActionPerformed(evt);
+            }
+        });
 
         Write_To_MSK_Button.setBackground(new java.awt.Color(255, 255, 255));
         Write_To_MSK_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/export_database_icon_211954.png"))); // NOI18N
@@ -1073,6 +1078,10 @@ public void CancelWriteRQ(HashMap MskList, String ID){
            CancelWriteRQ(KomplektData.getMskList(), KomplektData.getID());
        } 
     }//GEN-LAST:event_Write_To_MSK_Cancel_Button1ActionPerformed
+
+    private void ShowBlankActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ShowBlankActionPerformed
+        UpdateMSKList(null,null);
+    }//GEN-LAST:event_ShowBlankActionPerformed
   /**
    * Подбор резонаторов для блока с определенным номиналом
    * @param KomplektType  тип фильтра

@@ -73,34 +73,65 @@ public class dataTableModel extends AbstractTableModel {
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
         HashMap rowData = (HashMap) (tableData.get(rowIndex));
+        double tt2 = 0;
         if (columnIndex<6){
                switch (dataFields.get(columnIndex).toString()){
+                   case "Filtr_Freq":
+                       if (rowData.get(dataFields.get(columnIndex))!=null){
+                           if (!rowData.get(dataFields.get(columnIndex)).toString().equals("")){
+                                 tt2=Double.parseDouble(rowData.get(dataFields.get(columnIndex)).toString()); 
+                                    if (Math.abs(tt2) < 1E+25)
+                                        {
+                                            return String.valueOf(Math.round(tt2)); 
+                                        } else 
+                                        {
+                                            return "";  
+                                        }
+                           } else{
+                              rowData.put(dataFields.get(columnIndex),"1E+30");
+                              return ""; 
+                           }
+                                   
+                       } else {
+                           rowData.put(dataFields.get(columnIndex),"1E+30");
+                           return "";
+                       }
+                       
+                      // break;
+                       
                    case "R":
                        if (rowData.get(dataFields.get(columnIndex))!=null){
-                              double tt=Double.valueOf(rowData.get(dataFields.get(columnIndex)).toString());
-                              return String.valueOf(Math.round(tt));
+                              
+                              tt2=Double.parseDouble(rowData.get(dataFields.get(columnIndex)).toString());
+                              return String.valueOf(Math.round(tt2));
                        } 
-                   case "RR1":
+                       //break;
+                   case "RR1", "Fmax","Fmin":
                        if (rowData.get(dataFields.get(columnIndex))!=null){
-                              double tt=Double.valueOf(rowData.get(dataFields.get(columnIndex)).toString());
-                              tt=Math.round(tt*100);
-                              tt=tt/100;
-                              return String.valueOf(tt);
+                           
+                              double tt3=Double.parseDouble(rowData.get(dataFields.get(columnIndex)).toString());
+                              tt3=Math.round(tt3*100);
+                              tt3=tt3/100;
+                              return String.valueOf(tt3);
                        } 
-                     case "Fmax":
+                       //break;
+                    /* case "Fmax":
                        if (rowData.get(dataFields.get(columnIndex))!=null){
-                              double tt=Double.valueOf(rowData.get(dataFields.get(columnIndex)).toString());
-                              tt=Math.round(tt*100);
-                              tt=tt/100;
-                              return String.valueOf(tt);
+                              double tt4=Double.parseDouble(rowData.get(dataFields.get(columnIndex)).toString());
+                              tt4=Math.round(tt4*100);
+                              tt4=tt4/100;
+                              return String.valueOf(tt4);
                        } 
+                       break;
                       case "Fmin":
                        if (rowData.get(dataFields.get(columnIndex))!=null){
-                              double tt=Double.valueOf(rowData.get(dataFields.get(columnIndex)).toString());
-                              tt=Math.round(tt*100);
-                              tt=tt/100;
-                              return String.valueOf(tt);
+                              double tt5=Double.parseDouble(rowData.get(dataFields.get(columnIndex)).toString());
+                              tt5=Math.round(tt5*100);
+                              tt5=tt5/100;
+                              return String.valueOf(tt5);
                        } 
+                       break;
+*/
                        default:
                            return rowData.get(dataFields.get(columnIndex));
                       
@@ -114,12 +145,7 @@ public class dataTableModel extends AbstractTableModel {
    @Override
  public boolean isCellEditable(int row, int col)
       { 
-          if (col==1){
-                return true;
-          }
-          else {
-              return false;
-          }
+        return col==1;
       
       }
  
