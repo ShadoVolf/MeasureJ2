@@ -6,9 +6,11 @@
 package MSK;
 
 import MSK.PSI.PSI_Numbers;
+import Opr.Spektr.Data;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Vector;
+import measurej2.Login.LoginData;
 import measurej2.Utils.DB.Append;
 import measurej2.Utils.RQ_Unit;
 
@@ -181,6 +183,8 @@ public class MSKRecord {
        data.put("Numbers", Numbers.getStr());
        data.put("Count", Numbers.getCount());
        data.put("Nominal", Nomenkl.getNominal());
+       data.put("Date_add", Utils.Utyl.getDate());
+       data.put("User", LoginData.getUserLogin());
        Opr.Spektr.Data ff = new Opr.Spektr.Data();
        
        if (!ff.testMSKTable(Name.getCode())){
@@ -189,6 +193,10 @@ public class MSKRecord {
           temp.addElement(data);
          ap1.SaveTODB(temp); 
          result="МСК добавлена";
+         Data tt = new Data();
+         String mes ="МСК добавлена в БД "+Name.getName()+" Количество="+Numbers.getCount()+"  ID="+Measure_ID+"  Номера  ("+Numbers.getStr()+")";
+         tt.log_to_bd(mes);
+         
        }
        else {
            result="МСК уже присутсвует в БД";

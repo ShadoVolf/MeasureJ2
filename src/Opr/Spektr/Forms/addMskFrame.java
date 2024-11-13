@@ -228,7 +228,7 @@ private MSKRecord msk;
     try {
         
         doc.insertString(doc.getLength(),msk.SaveToSpektr()+"\n", mesStyle);
-        main.UpdateMSKList(null,null);
+        main.UpdateMSKList(null,null, false);
         main.OpenMskView(MskStr);
     } catch (BadLocationException ex) {
         Logger.getLogger(addMskFrame.class.getName()).log(Level.SEVERE, null, ex);

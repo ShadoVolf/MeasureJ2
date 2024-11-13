@@ -48,6 +48,7 @@ public class MeasureJ2 {
     public static void main(String[] args) {
         load= new Start_Frame();
        load.setTitle("База данных ПКР и Ф");
+       load.setVersion(measurej2.Options.Options.getVersion());
        Image image;
         try {
             image = ImageIO.read(MeasureJ2.class.getResourceAsStream("Images/morion32.png"));
@@ -118,10 +119,8 @@ public class MeasureJ2 {
                                 rf.delete();
                                 }
                     }
-               /*Update up= new Update(measurej2.Options.Options.getConnectionType(),measurej2.Options.Options.getActiveServer().get("IP").toString(),measurej2.Options.Options.getActiveServer().get("Port").toString(),local);
-               boolean needUpdate=up.isNeedUpdate();
-               */
-         
+                   //обновляем статус программы
+                    measurej2.Utils.Utils.setStatus(ID, IP, Port);
                  try {
 
                      load.setStatus("Авторизация...", 4);

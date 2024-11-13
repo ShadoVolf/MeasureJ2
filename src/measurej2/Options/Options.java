@@ -25,7 +25,7 @@ public class Options {
   private static HashMap User;
   private static String eKey;
   private static final String ProgramName="MeasureJ2";
-  private static final String Version="0.0.5";
+  private static final String Version="1.0.8";
   private static String MarkerType;
   private static String ID;
   

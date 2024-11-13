@@ -116,4 +116,21 @@ public class Utils {
       measurej2.Options.Options.setID(ID);
       return ID;
   }
+  /**
+   * Записывает статус программы в БД
+   * @param ID
+   * @param ServerIP
+   * @param ServerPort
+   * @return 
+   */ 
+     public static boolean setStatus(String ID,String ServerIP, int ServerPort){
+      boolean f;
+     Object tt = Send.Data(ID, "setStatus", ServerIP, ServerPort);
+     String res="";
+     if (tt!=null){
+       res=tt.toString();  
+     }
+     f = res.equals("True");
+      return f;
+  }
 }

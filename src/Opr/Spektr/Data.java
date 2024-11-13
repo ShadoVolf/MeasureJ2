@@ -77,6 +77,48 @@ public class Data extends measurej2.Utils.getData{
          FieldsSpektrKomplekt.addElement("MSK2");
          FieldsSpektrKomplekt.addElement("Measure_ID2");
          FieldsSpektrKomplekt.addElement("Cn2");
+         
+         
+         
+   }
+   
+  /**
+   * Получает список блоко с номинальными частотами
+   * @return 
+   */ 
+   private HashMap getSpektrBloks(){
+       HashMap result = new HashMap();
+       if (ConType.equals("HTTP")){
+           HashMap send_data =  new HashMap();
+            send_data.put("Command", "Blocks");
+            HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
+            if (!temp.isEmpty()){
+                result = temp;
+                
+            }
+       }
+       
+       return result;
+   }
+  /**
+   * Возвращает код номинала для мск с нулевой частотой спектра
+   * @param msk
+   * @return 
+   */ 
+   public String getNominalCode(String msk){
+       String result="";
+      if (ConType.equals("HTTP")){
+         HashMap send_data =  new HashMap();
+            send_data.put("Command", "GETNominalCode");
+            send_data.put("MSK", msk);
+            HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
+            if (!temp.isEmpty()){
+                result = temp.get("result").toString();
+                
+            } 
+      } 
+       
+       return result;
    }
 
     /**
@@ -112,6 +154,21 @@ public class Data extends measurej2.Utils.getData{
         return result;
     }
     /**
+     * Отправляет сообщение в лог файл спектра
+     * @param mes 
+     */
+    public void log_to_bd(String mes){
+        if (ConType.equals("HTTP"))
+        {
+            HashMap send_data =  new HashMap();
+            send_data.put("Command", "Log");
+            send_data.put("Message", mes);
+            send_data.put("User", LoginData.getUserLogin());
+            HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
+            
+        }
+    }
+    /**
      * Проверяет статус МСК если количество блоков в МСК равно 0 то она списывается в архив
      * @param msklist - список мск 
      * @return - Список мск в формате номер Мск - True/False True -если мск списана
@@ -122,6 +179,7 @@ public class Data extends measurej2.Utils.getData{
             HashMap send_data =  new HashMap();
             send_data.put("Command", "TestMSKRQ");
             send_data.put("List", msklist);
+            send_data.put("User", LoginData.getUserLogin()); 
             HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
             if (!temp.isEmpty()){
                 result = (HashMap)temp.get("result");             
@@ -130,6 +188,29 @@ public class Data extends measurej2.Utils.getData{
         }
        return result; 
     }
+    /**
+     * Проверяет закрытва ли МСК в базе RQ
+     * @param MSK
+     * @return 
+     */
+    public boolean isClose_MSK(String MSK){
+        boolean result= false;
+        if (ConType.equals("HTTP")){
+         HashMap send_data =  new HashMap();
+            send_data.put("Command", "isClose");
+            HashMap mskList = new HashMap();
+            mskList.put("MSK", MSK);
+            send_data.put("List", mskList);
+            send_data.put("User", LoginData.getUserLogin()); 
+            HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
+            if (!temp.isEmpty()){
+                result = temp.get("Close").toString().equals("True");
+            }
+        }
+        
+        return result;
+    }
+    
    /**
     * Отменяет закрытие мск
     * @param msklist
@@ -140,6 +221,7 @@ public class Data extends measurej2.Utils.getData{
         if (ConType.equals("HTTP")){
             HashMap send_data =  new HashMap();
             send_data.put("Command", "CloseCancel");
+            send_data.put("User", LoginData.getUserLogin());
             send_data.put("List", msklist);
             HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
             if (!temp.isEmpty()){
@@ -248,7 +330,7 @@ public class Data extends measurej2.Utils.getData{
      */
     private ArrayList getMskForNominal(String Nominal, String Type){
         ArrayList result= new <String>ArrayList();
-        ArrayList msklist=LoadMSKList(Type,Nominal, false);
+        ArrayList msklist=LoadMSKList(Type,Nominal, false, false);
         Iterator it=msklist.iterator();
         while(it.hasNext()){
             String[] temp=it.next().toString().split(" ");
@@ -661,7 +743,7 @@ public class Data extends measurej2.Utils.getData{
      */
 
    public ArrayList LoadMSKList(){
-       return LoadMSKList(null,null,false);
+       return LoadMSKList(null,null,false, false);
    }
    /**
     * Возвращает количество резонаторов для данного типа фильтра и номинала.
@@ -671,7 +753,7 @@ public class Data extends measurej2.Utils.getData{
     */
    public double getNominalCount(String Type, String Freq){
        double result = 0;
-      LoadMSKList(Type, Freq,false);
+      LoadMSKList(Type, Freq,false,false);
        result =  ResCount;
        return result;
    }
@@ -679,12 +761,15 @@ public class Data extends measurej2.Utils.getData{
      * Получаем с БД список МСК для заданного типа фильтра и/или с заданным номиналом резонатора
      * @param Type Тип фильтра
      * @param Freq Номинальная частота резонатора 
+     * @param Blank 
+     * @param Test при TRue выполняет полную проверку и списание лишних МСК
      * @return
      */
-    public ArrayList LoadMSKList(String Type, String Freq, boolean Blank){
+    public ArrayList LoadMSKList(String Type, String Freq, boolean Blank, boolean Test){
        MskCount=0;
        ResCount=0;
        NomCount=0;
+       HashMap Bloks_Pos= getSpektrBloks();
        ArrayList result= new ArrayList();
        ArrayList freq= new ArrayList();
        GetData t = new GetData("Spektr_MSK",MySqlHost);
@@ -695,14 +780,19 @@ public class Data extends measurej2.Utils.getData{
         }
        Vector temp=t.getArray(usl, FieldsMSK);
        Iterator it = temp.iterator();
+       int count_it=0;
        while (it.hasNext()){
+           //System.out.println();
+          // System.out.print(Utils.Utyl.getDate());
+          // System.out.print("  ");
+          // System.out.print(count_it);
            HashMap data =(HashMap)it.next();
            double nom_d=getNominalValue(data.get("Nominal").toString());
            if (Type!=null){
                if (Freq==null){
                     if (freq.contains(nom_d)){
                         if (Integer.parseInt(data.get("Count").toString())>0 || Blank){
-                            result.add(getMskListStr(data));
+                            result.add(getMskListStr(data,Bloks_Pos));
                             plusListCount(data.get("Count").toString(),nom_d);
                         }
                     }
@@ -711,20 +801,53 @@ public class Data extends measurej2.Utils.getData{
                    double frq=Double.parseDouble(Freq);
                    if (frq==nom_d){
                         if (Integer.parseInt(data.get("Count").toString())>0 || Blank){
-                            result.add(getMskListStr(data));  
+                            result.add(getMskListStr(data,Bloks_Pos));  
                              plusListCount(data.get("Count").toString(),nom_d);
                         }
                    }
                }
            }
            else {
-                if (Integer.parseInt(data.get("Count").toString())>0 || Blank){
-                    result.add(getMskListStr(data));
+                if (Integer.parseInt(data.get("Count").toString())>0 || Blank) //Если счетчик количества блоков >0
+                {
+                    if (Test){
+                         PSI_Numbers num = getMSKNumbers(data.get("MSK").toString()); //Получаем данные на номера из данной мск
+                         int count = num.getCount(); //Полочаем количество оставшихся резонаторов
+                         if (count == 0)
+                             { // Если оставшихся 0
+                                UpdateMSKNumbers(data.get("MSK").toString(), num); //Изменяем значение счетчика МСК (spektr_msk)
+                              //Создаем новый лист для списания МСК
+                                 HashMap out = new HashMap();
+                                 HashMap temp_ = new HashMap();
+                                 temp_.put("Count", String.valueOf(0));
+                                 temp_.put("Numbers", num.getNumbers());
+                                 temp_.put("MSK",data.get("MSK").toString());
+                                 out.put(data.get("MSK").toString(), temp_);
+                                 HashMap Msk_List = Test_MSK_RQ(out); //Проверяем МСК и списываем их       
+                    } 
+                    }
+                     result.add(getMskListStr(data,Bloks_Pos));
                      plusListCount(data.get("Count").toString(),nom_d);
-                }  
+                }  else { //Если число блоков в МСК == 0
+                    if (Test){
+                         if (!isClose_MSK(data.get("MSK").toString()))
+                         { //Прверяем закрыта ли МСК
+                             PSI_Numbers num = getMSKNumbers(data.get("MSK").toString()); //Получаем данные на номера из данной мск
+                             HashMap out = new HashMap();
+                             HashMap temp_ = new HashMap();
+                             temp_.put("Count", String.valueOf(0));
+                             temp_.put("Numbers", num.getNumbers());
+                             temp_.put("MSK",data.get("MSK").toString());
+                             out.put(data.get("MSK").toString(), temp_);
+                             HashMap Msk_List = Test_MSK_RQ(out); //Проверяем МСК и списываем их 
+                          }
+                    }   
+                }
               
            }
-          
+           //System.out.print("  ");
+           //System.out.print(Utils.Utyl.getDate());
+           count_it++;
        }
        NomCount=NomList.size();
        return result;
@@ -755,8 +878,20 @@ public class Data extends measurej2.Utils.getData{
      * @param data -HashMap содержащая данные на текущую МСК
      * @return Возвращает строку для списка доступных МСК 
      */
-    private String getMskListStr(HashMap data){
-        String result=data.get("MSK").toString()+" ("+getNominalStr(data.get("Nominal").toString())+" кГц) -  "+data.get("Count").toString()+" шт.";
+    private String getMskListStr(HashMap data, HashMap Bloks_pos){
+        String Nominal_code="(*,*)";
+        String Nominal = Utility.changetype(Double.parseDouble(data.get("Nominal").toString()));
+        if (Bloks_pos.containsKey(Nominal) )//Проверяем есть ли номинал в списке блоков
+        {
+            ArrayList temp = (ArrayList) Bloks_pos.get(Nominal);
+            if (temp.size() > 1){
+                
+            } else {
+              Nominal_code = temp.get(0).toString();
+            }
+        }    
+  
+        String result=data.get("MSK").toString()+" ("+getNominalStr(data.get("Nominal").toString())+" кГц) "+Nominal_code+" -  "+data.get("Count").toString()+" шт.";
         return result;
     }
     /**

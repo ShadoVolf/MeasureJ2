@@ -110,11 +110,13 @@ public class AddFilterFrame extends javax.swing.JFrame {
             }
         });
 
-        edtBegin.setEditable(false);
-        edtBegin.setEnabled(false);
+        edtBegin.setBackground(new java.awt.Color(204, 255, 255));
+        edtBegin.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        edtBegin.setForeground(new java.awt.Color(0, 0, 0));
 
-        edtEnd.setEditable(false);
-        edtEnd.setEnabled(false);
+        edtEnd.setBackground(new java.awt.Color(204, 255, 255));
+        edtEnd.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        edtEnd.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel4.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(153, 153, 255));

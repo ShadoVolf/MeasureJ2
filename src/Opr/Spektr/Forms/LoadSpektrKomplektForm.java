@@ -140,7 +140,7 @@ public class LoadSpektrKomplektForm extends javax.swing.JFrame {
         HashMap mskList = t.deleteSpektrKomplekt(SelID);
         UpdateTable();
         Main.AppendLogText("Удалены данные комплекта "+SelID);
-        Main.UpdateMSKList();
+        Main.UpdateMSKList(false);
         Main.CancelWriteRQ(mskList, SelID);
         Main.AppendLogText("Списание мск отменено "+SelID);
         
