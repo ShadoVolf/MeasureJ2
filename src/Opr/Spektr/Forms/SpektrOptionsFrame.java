@@ -150,6 +150,11 @@ public class SpektrOptionsFrame extends javax.swing.JFrame {
 
         G2_max.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         G2_max.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        G2_max.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                G2_maxActionPerformed(evt);
+            }
+        });
 
         jLabel9.setText("Группа III");
 
@@ -543,6 +548,10 @@ public class SpektrOptionsFrame extends javax.swing.JFrame {
        
          saveBorders();
     }//GEN-LAST:event_SaveButtonActionPerformed
+
+    private void G2_maxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_G2_maxActionPerformed
+         G3_min.setText(G2_max.getText());
+    }//GEN-LAST:event_G2_maxActionPerformed
 
     /**
      * @param args the command line arguments

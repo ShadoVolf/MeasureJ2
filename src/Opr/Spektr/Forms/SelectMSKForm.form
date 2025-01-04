@@ -85,6 +85,7 @@
                                           <Component id="Code_View" alignment="1" min="-2" pref="39" max="-2" attributes="0"/>
                                           <Component id="jLabel7" min="-2" pref="33" max="-2" attributes="0"/>
                                       </Group>
+                                      <Component id="view_msk_archive_button" min="-2" pref="67" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
@@ -225,6 +226,8 @@
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="Code_View" min="-2" pref="27" max="-2" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
+                                  <Component id="view_msk_archive_button" min="-2" pref="57" max="-2" attributes="0"/>
+                                  <EmptySpace max="-2" attributes="0"/>
                                   <Component id="clearDataList_Button" min="-2" pref="57" max="-2" attributes="0"/>
                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                   <Component id="openDataButton" min="-2" pref="57" max="-2" attributes="0"/>
@@ -941,6 +944,28 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="&#x41a;&#x43e;&#x434;"/>
           </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="view_msk_archive_button">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb"/>
+            </Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/measurej2/Images/Icons/Archive_48.png"/>
+            </Property>
+            <Property name="toolTipText" type="java.lang.String" value="&#x410;&#x440;&#x445;&#x438;&#x432; &#x41c;&#x421;&#x41a;"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                <LineBorder>
+                  <Color PropertyName="color" blue="66" green="ff" red="33" type="rgb"/>
+                </LineBorder>
+              </Border>
+            </Property>
+            <Property name="borderPainted" type="boolean" value="false"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="view_msk_archive_buttonActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>

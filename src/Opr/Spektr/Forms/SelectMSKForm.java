@@ -30,6 +30,7 @@ import measurej2.Utils.FormUtility;
 public class SelectMSKForm extends javax.swing.JFrame {
 private static  SelectFrame SelFrame;
 private static addMskFrame AddMsk;
+private static View_Msk_Archive Archive;
 private static ViewDataFrame viewData;
 private static SpektrOptionsFrame S_options;
 private static FreqViewFrame viewFreq;
@@ -250,6 +251,7 @@ private ArrayList Msk_Data_List;
         clearDataList_Button = new javax.swing.JButton();
         Code_View = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
+        view_msk_archive_button = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -597,6 +599,17 @@ private ArrayList Msk_Data_List;
 
         jLabel7.setText("Код");
 
+        view_msk_archive_button.setBackground(new java.awt.Color(255, 255, 255));
+        view_msk_archive_button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/measurej2/Images/Icons/Archive_48.png"))); // NOI18N
+        view_msk_archive_button.setToolTipText("Архив МСК");
+        view_msk_archive_button.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(51, 255, 102)));
+        view_msk_archive_button.setBorderPainted(false);
+        view_msk_archive_button.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                view_msk_archive_buttonActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -630,7 +643,8 @@ private ArrayList Msk_Data_List;
                                     .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                         .addComponent(Code_View, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                        .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(view_msk_archive_button, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE))))
                         .addGap(29, 29, 29)
                         .addComponent(jLabel4)
                         .addGap(0, 0, Short.MAX_VALUE))
@@ -740,6 +754,8 @@ private ArrayList Msk_Data_List;
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(Code_View, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(view_msk_archive_button, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(clearDataList_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(openDataButton, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1182,8 +1198,24 @@ public void CancelWriteRQ(HashMap MskList, String ID){
     }//GEN-LAST:event_clearDataList_ButtonActionPerformed
 
     private void MskViewCaretPositionChanged(java.awt.event.InputMethodEvent evt) {//GEN-FIRST:event_MskViewCaretPositionChanged
-        int count=0;
+       
     }//GEN-LAST:event_MskViewCaretPositionChanged
+
+    private void view_msk_archive_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_view_msk_archive_buttonActionPerformed
+   
+        Archive= new View_Msk_Archive();
+                 
+       Image image;
+        try {
+            image = ImageIO.read(MeasureJ2.class.getResourceAsStream("Images/morion32.png"));
+             Archive.setIconImage(image);
+        } catch (IOException ex) {
+            
+        }
+       Archive.setLocationRelativeTo(null);
+       Archive.setVisible(true);
+
+    }//GEN-LAST:event_view_msk_archive_buttonActionPerformed
   /**
    * Подбор резонаторов для блока с определенным номиналом
    * @param KomplektType  тип фильтра
@@ -1311,5 +1343,6 @@ public void CancelWriteRQ(HashMap MskList, String ID){
     private javax.swing.JComboBox<String> typeCmb;
     private javax.swing.JButton viewF_Button;
     private javax.swing.JButton viewKomplekt;
+    private javax.swing.JButton view_msk_archive_button;
     // End of variables declaration//GEN-END:variables
 }

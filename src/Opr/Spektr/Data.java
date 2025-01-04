@@ -146,9 +146,12 @@ public class Data extends measurej2.Utils.getData{
             send_data.put("List", msklist);
             send_data.put("ID", id);
             HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
-            if (!temp.isEmpty()){
-                result = (HashMap)temp.get("result");
-                
+            if (temp!=null)
+            {
+                if (!temp.isEmpty())
+                {
+                    result = (HashMap)temp.get("result");
+                }  
             }
         }
         return result;
@@ -167,6 +170,30 @@ public class Data extends measurej2.Utils.getData{
             HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
             
         }
+    }
+    
+    /**
+     * Получает список списанных мск по заданным датам в формате списка
+     * @param begin начальная дата в формате YYYY-MM-dd
+     * @param end формате YYYY-MM-dd
+     * @return 
+     */
+    public ArrayList MskList_Close_By_Date(String begin, String end){
+        ArrayList result = new ArrayList();
+        if (ConType.equals("HTTP"))
+        {
+           HashMap send_data =  new HashMap();
+            send_data.put("Command", "getCloseMskByDate");
+            send_data.put("Begin", begin);
+            send_data.put("End", end);
+            HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
+            if (!temp.isEmpty()){
+                result = (ArrayList)temp.get("result");
+            }
+            
+        }
+        
+        return result;
     }
     /**
      * Проверяет статус МСК если количество блоков в МСК равно 0 то она списывается в архив
@@ -224,8 +251,12 @@ public class Data extends measurej2.Utils.getData{
             send_data.put("User", LoginData.getUserLogin());
             send_data.put("List", msklist);
             HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
-            if (!temp.isEmpty()){
-                result = (HashMap)temp.get("result");             
+            if (temp!=null)
+            {
+                if (!temp.isEmpty())
+                {
+                    result = (HashMap)temp.get("result");             
+                }
             }
         
         }
@@ -1228,7 +1259,7 @@ class PrioritetList{
     
     public PrioritetList(){
          list= new ArrayList();
-         list.add(new PrioritetGroup(1,"I","Б","II","А"));
+         /*list.add(new PrioritetGroup(1,"I","Б","II","А"));
          list.add(new PrioritetGroup(2,"IV","Б","III","А"));
          list.add(new PrioritetGroup(3,"I","А","II","Б"));
          list.add(new PrioritetGroup(4,"I","А","II","А"));
@@ -1242,6 +1273,27 @@ class PrioritetList{
          list.add(new PrioritetGroup(12,"II","А","II","А"));
          list.add(new PrioritetGroup(13,"III","А","II","А"));
          list.add(new PrioritetGroup(14,"III","А","III","А"));
+        */ 
+        
+         list.add(new PrioritetGroup(1,"I","А","II","А"));
+         list.add(new PrioritetGroup(2,"IV","А","III","А"));
+         list.add(new PrioritetGroup(3,"II","А","III","А"));
+         list.add(new PrioritetGroup(4,"II","А","II","А"));
+         list.add(new PrioritetGroup(5,"III","А","II","А"));
+         list.add(new PrioritetGroup(6,"III","А","III","А"));
+         list.add(new PrioritetGroup(7,"I","А","II","Б"));
+         list.add(new PrioritetGroup(8,"IV","А","III","Б"));
+          list.add(new PrioritetGroup(9,"I","Б","II","А"));
+         list.add(new PrioritetGroup(10,"IV","Б","III","А"));
+         list.add(new PrioritetGroup(11,"II","Б","III","А"));
+         list.add(new PrioritetGroup(12,"II","Б","II","А"));
+         list.add(new PrioritetGroup(13,"III","Б","II","А"));
+         list.add(new PrioritetGroup(14,"III","Б","III","А"));
+         
+         
+         
+         
+         
          
     }
     
