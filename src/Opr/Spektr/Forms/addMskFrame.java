@@ -225,6 +225,10 @@ private MSKRecord msk;
     private void saveButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveButtonActionPerformed
         Document doc = MskData.getStyledDocument();
         String MskStr=msk.getMskName();
+        //Проверяем наличие таблицы в накопителе
+        Opr.Spektr.Data dt = new Opr.Spektr.Data();
+        int count_100 = dt.get_MSK_100_Count(edtMSKName.getText());
+        if (count_100 >0){
     try {
         
         doc.insertString(doc.getLength(),msk.SaveToSpektr()+"\n", mesStyle);
@@ -233,6 +237,7 @@ private MSKRecord msk;
     } catch (BadLocationException ex) {
         Logger.getLogger(addMskFrame.class.getName()).log(Level.SEVERE, null, ex);
     }
+        }
        
         saveButton.setEnabled(false);
         edtMSKName.setText("");
@@ -271,6 +276,9 @@ private MSKRecord msk;
         edtMeasureID.setText(ID);
         msk.setMeasureID(ID);
         Document doc = MskData.getStyledDocument();
+        Opr.Spektr.Data dt = new Opr.Spektr.Data();
+        int count_100 = dt.get_MSK_100_Count(edtMSKName.getText());
+        
            try {
                doc.insertString(doc.getLength(),"МСК ", textStyle);
                doc.insertString(doc.getLength(),msk.getMskName(), dataStyle);
@@ -293,6 +301,12 @@ private MSKRecord msk;
                doc.insertString(doc.getLength(),") \n ", textStyle);
                doc.insertString(doc.getLength(),"Годные номера  "+msk.getNumbersCount()+" шт. \n", textStyle);
                doc.insertString(doc.getLength(),msk.getNumbers()+"\n", dataStyle);
+               if (count_100 <= 0) {
+                           doc.insertString(doc.getLength(), "Резонаторы отсутствуют в ПСИ.\n", mesStyle);
+                       }
+               else{
+                   doc.insertString(doc.getLength(),"В ПСИ  "+String.valueOf(count_100)+" шт. \n", textStyle);
+               }
                
            } catch (BadLocationException ex) {
                Logger.getLogger(addMskFrame.class.getName()).log(Level.SEVERE, null, ex);

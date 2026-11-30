@@ -30,6 +30,9 @@ public class Append extends ConectionDB{
             data.put("Table", table);
             data.put("Data", Data);
           Send.Data(data,"SaveTable", Host, port);
+          HashMap data_ = (HashMap)Data.get(0); // Получаем данные в формате таблицы
+          data_.put("Command", "add_Psi_operation");
+          Send.Data(data_,"Spektr", Host, port); // ВЫполняем запись в таблицу операции
         }
         else if(ConnectionType.equals("mySql")){
             Utils.SaveIntoBase s = new Utils.SaveIntoBase("mySql",table);

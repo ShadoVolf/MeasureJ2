@@ -29,8 +29,13 @@ public class PSI_Numbers {
      *
      * @return Возвращает число номеров в массиве
      */
-    public int getCount(){   
-       return Numbers.size();
+    public int getCount(){  
+        if (Numbers !=null){
+            return Numbers.size();
+        }
+        else {
+            return 0;
+        }
    }
 
     /**
@@ -38,13 +43,21 @@ public class PSI_Numbers {
      * @return Возвращает строку с номерами с разделителем табуляция
      */
     public String getStr(){
-       StringBuilder sb = new StringBuilder();
-       Numbers.stream().map((s) -> {
-           sb.append(s.toString());
-            return s;
-        }).forEachOrdered((Object _item) -> {
-            sb.append("\t");
-       });
+       StringBuilder sb= new StringBuilder(); 
+       if (Numbers != null){
+           if (!Numbers.isEmpty()){
+               Numbers.stream().map((s) -> {
+               sb.append(s.toString());
+               return s;
+                }).forEachOrdered((Object _item) -> {
+                sb.append("\t");
+                }); 
+           }
+       }
+       else{
+           System.err.print("Номера не найдены");
+       }
+      
        return sb.toString();
     }
 
@@ -70,9 +83,14 @@ public class PSI_Numbers {
      * @param N -  номер резонатора
      */
     public void deleteNumber(String N){
-        if (Numbers.contains(N)){
-            Numbers.remove(Numbers.indexOf(N));
-        }
+       if (Numbers != null){
+            if (Numbers.contains(N)){
+                Numbers.remove(Numbers.indexOf(N));
+            }
+       }
+       else{
+           System.err.println("Номер "+N + "не найден");
+       }
         
     }
 

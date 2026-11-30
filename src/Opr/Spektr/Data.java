@@ -156,6 +156,27 @@ public class Data extends measurej2.Utils.getData{
         }
         return result;
     }
+    /* 
+    Получаем значение количесва резонаторов в накопителе для данной МСК база RQ
+    
+    */
+    public  int get_MSK_100_Count(String msk){
+        int count =0;
+        if (ConType.equals("HTTP")){
+            HashMap send_data =  new HashMap();
+            send_data.put("Command", "getCount_100");
+            send_data.put("Msk_Name", msk);
+            HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
+           if (temp!=null)
+            {
+                if (!temp.isEmpty())
+                {
+                    count = Integer.parseInt(temp.get("result").toString());
+                }  
+            } 
+        }
+        return count;
+    }
     /**
      * Отправляет сообщение в лог файл спектра
      * @param mes 
@@ -208,8 +229,10 @@ public class Data extends measurej2.Utils.getData{
             send_data.put("List", msklist);
             send_data.put("User", LoginData.getUserLogin()); 
             HashMap temp =(HashMap) Send.Data(send_data,"Spektr", Host, Port);
-            if (!temp.isEmpty()){
-                result = (HashMap)temp.get("result");             
+            if (temp!=null){
+                if (!temp.isEmpty()){
+                    result = (HashMap)temp.get("result");             
+                }
             }
         
         }
@@ -1049,6 +1072,7 @@ public class Data extends measurej2.Utils.getData{
      * @param nums - массив номеров в формате PSI_Numbers
      */
     public void UpdateMSKNumbers(String msk,PSI_Numbers nums){
+       //System.err.println"UpdateMSKNumbers"+msk);
        SetData s = new SetData("Spektr_MSK",MySqlHost);
        HashMap usl = new HashMap();
        usl.put("MSK", msk);

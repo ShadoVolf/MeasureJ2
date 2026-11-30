@@ -49,7 +49,12 @@ private String getBlok(HashMap data, String type){
        String result;
         HashMap Blok=(HashMap)data.get(type);
                 if (Blok!=null){
-                    result=Blok.get("N").toString();
+                    if (!Blok.isEmpty()){
+                        result=Blok.get("N").toString();
+                    }
+                    else {
+                        result="-----";
+                    }
                 }
                 else if ((Boolean)data.get("Exist")){
                     result="-----";
@@ -85,7 +90,12 @@ private String getBlok(HashMap data, String type){
        String result;
        HashMap Blok=(HashMap)data.get(type);
                 if (Blok!=null){
-                    result=Blok.get("Cn").toString();
+                    if (!Blok.isEmpty()){
+                        result=Blok.get("Cn").toString();
+                    }
+                    else {
+                        result = "---";
+                    }
                 }
                 else {
                     result="0";

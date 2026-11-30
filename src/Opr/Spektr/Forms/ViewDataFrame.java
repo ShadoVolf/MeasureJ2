@@ -5,6 +5,7 @@
  */
 package Opr.Spektr.Forms;
 
+
 import Opr.Spektr.dataTableModel;
 import java.awt.print.PrinterException;
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ import java.text.MessageFormat;
  */
 public class ViewDataFrame extends javax.swing.JFrame {
   private SelectMSKForm select;
-  private final ArrayList Data;
+  private  ArrayList Data;
   private final String msk;
 
     /**
@@ -66,6 +67,7 @@ public class ViewDataFrame extends javax.swing.JFrame {
         closeButton = new javax.swing.JButton();
         delButton = new javax.swing.JButton();
         printButton = new javax.swing.JButton();
+        chk_all_numbers = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -121,6 +123,13 @@ public class ViewDataFrame extends javax.swing.JFrame {
             }
         });
 
+        chk_all_numbers.setText("Показывать все резонаторы");
+        chk_all_numbers.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chk_all_numbersActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -133,6 +142,8 @@ public class ViewDataFrame extends javax.swing.JFrame {
                 .addComponent(delButton, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(30, 30, 30)
                 .addComponent(printButton, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(30, 30, 30)
+                .addComponent(chk_all_numbers)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(closeButton)
                 .addContainerGap())
@@ -146,7 +157,10 @@ public class ViewDataFrame extends javax.swing.JFrame {
                     .addComponent(delButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(SaveButton, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addComponent(printButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(closeButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                    .addComponent(closeButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(chk_all_numbers)))
                 .addContainerGap())
         );
 
@@ -195,6 +209,22 @@ public class ViewDataFrame extends javax.swing.JFrame {
       }
     }//GEN-LAST:event_printButtonActionPerformed
 
+    private void chk_all_numbersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chk_all_numbersActionPerformed
+        Opr.Spektr.Data t = new Opr.Spektr.Data();
+        if (chk_all_numbers.isSelected()){
+           Data = t.LoadNumberData(msk, null, false); 
+        }
+        else {
+          Data = t.LoadNumberData(msk, null, true);   
+        }   
+            
+            dataTableModel tbm = new dataTableModel(Data,this);
+            viewDataTable.setModel(tbm);
+            DefaultTableCellRenderer renderer = (DefaultTableCellRenderer)viewDataTable.getDefaultRenderer(String.class);
+            renderer.setHorizontalAlignment(SwingConstants.CENTER);
+        
+    }//GEN-LAST:event_chk_all_numbersActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -232,6 +262,7 @@ public class ViewDataFrame extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton SaveButton;
+    private javax.swing.JCheckBox chk_all_numbers;
     private javax.swing.JButton closeButton;
     private javax.swing.JButton delButton;
     private javax.swing.JPanel jPanel1;
