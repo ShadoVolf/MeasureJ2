@@ -30,32 +30,42 @@ public class Utils {
         return result;
     } 
     /**
-     * парсинг кода частоты для резонаторов типа спектр
-     * @param freqkod
-     * @return 
+     * Нормализация кодового обозначения для изделий типа «спектр» (РК731 / ФП2Р1-731).
+     * Обозначение может быть записано в БД в произвольной форме: со скобками и без,
+     * с любым разделителем кодов (запятая, точка с запятой, точка, пробел):
+     * (7, 13), 7, 13, 7;13, 7.13, 7. 13, [7 13].
+     * В скрипт маркировки обозначение всегда выводится в едином виде: 7, 13 —
+     * коды через запятую с пробелом, без скобок.
+     * @param freqkod кодовое обозначение из БД (поле «текстМаркировки» либо «примечания»)
+     * @return нормализованное обозначение для скрипта маркировки
      */
     public static String FreqKodFormat(String freqkod){
-        String fkf;
-        String temp;
-        if (freqkod.substring(0, 1).equals("(")){
-            temp=freqkod.substring(1);
-            if (temp.substring(temp.length()-1, temp.length()).equals(")")){
-                temp=temp.substring(0,temp.length()-1);
-  
-                  }
+        if (freqkod==null){
+            return "";
+        }
+        String temp=freqkod.trim();
+        // Снимаем круглые и квадратные скобки по краям записи
+        if (temp.startsWith("(")||temp.startsWith("[")){
+            temp=temp.substring(1);
+        }
+        if (temp.endsWith(")")||temp.endsWith("]")){
+            temp=temp.substring(0, temp.length()-1);
+        }
+        temp=temp.trim();
+        // Разбиваем запись на коды по любому разделителю: , ; . и пробельные символы
+        String[] parts=temp.split("[,;.\\s]+");
+        ArrayList<String> codes=new ArrayList<>();
+        for (String part:parts){
+            String code=part.trim();
+            if (!code.isEmpty()){
+                codes.add(code);
             }
-        else {
-            temp=freqkod;
         }
-        fkf=temp;
-        for (int i=0; i<temp.length();i++){
-                       if (temp.substring(i, i+1).equals(",")){
-                           fkf=temp.substring(0, i)+"."+temp.substring(i+1);
-                           break;
-                       }
+        if (codes.isEmpty()){
+            return temp;
         }
-        
-        return fkf;
+        // Коды объединяются через запятую с пробелом в едином формате
+        return String.join(", ", codes);
     }
     /**
      * Добавления лидирущих нулей в частоту при маркировке и печати
@@ -97,9 +107,9 @@ public class Utils {
    public static String getID(String ServerIP, int ServerPort){
        String ID;
         HashMap temp = new HashMap();      
-       temp.put("IP", getIPLocal());
-       temp.put("Type", "MeasureJ2");
-       temp.put("Serial", "User");
+        temp.put("IP", getIPLocal());
+        temp.put("Type", "MeasureJ2");
+        temp.put("Serial", "User");
       Object te = Send.Data(temp,"getProgramID", ServerIP, ServerPort);
       if (te!=null)
         {
